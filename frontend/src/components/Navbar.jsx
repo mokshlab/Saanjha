@@ -90,6 +90,7 @@ export default function Navbar({
               <Link to="/admin-moderation#admin-review-queue" onClick={closeMenu}>
                 Review queue
               </Link>
+              <Link to="/admin-reports" onClick={closeMenu}>Student reports</Link>
             </>
           ) : (
             <>
@@ -127,6 +128,7 @@ export default function Navbar({
                   <>
                     <Link to="/my-reservations" onClick={closeMenu}>My reservations</Link>
                     <Link to="/my-listings" onClick={closeMenu}>My listings</Link>
+                    <Link to="/reports" onClick={closeMenu}>Report a concern</Link>
                     <Link to="/profile" onClick={closeMenu}>My profile</Link>
                     {isAdmin && (
                       <Link to="/admin-moderation" onClick={closeMenu}>

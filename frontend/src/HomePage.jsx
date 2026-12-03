@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import './index.css';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import SustainabilitySection from './components/SustainabilitySection';
 import ListingForm from './components/ListingForm';
 import Navbar from './components/Navbar';
@@ -88,6 +88,9 @@ const categories = [
   'Books',
   'Electronics',
   'Accessories',
+  'Furniture',
+  'Sports',
+  'Other',
 ];
 
 function HomePage() {
@@ -633,6 +636,24 @@ async function handleAdminDelete(item) {
         </div>
       </section>
   <SustainabilitySection />
+      <section className="community-safety-section">
+        <div className="community-safety-content">
+          <span className="eyebrow">A SAFER CAMPUS COMMUNITY</span>
+          <h2>{isAdmin ? 'Keep our community safe.' : 'Something not right? Let us know.'}</h2>
+          <p>
+            {isAdmin
+              ? 'Review concerns submitted by students and take the appropriate action.'
+              : 'If you notice a suspicious listing or have a concern about another student, report it to our team.'}
+          </p>
+          <a
+            className="primary-button"
+            href={isAdmin ? '/admin-reports' : '/reports'}
+          >
+            {isAdmin ? 'Review Student Reports' : 'Report a Concern'}
+            <span>{'\u2197'}</span>
+          </a>
+        </div>
+      </section>
       <footer className="site-footer">
         <a className="brand footer-brand" href="#home">
           <span className="brand-mark">S</span>
@@ -647,6 +668,7 @@ async function handleAdminDelete(item) {
 }
 
 export default HomePage;
+
 
 
 

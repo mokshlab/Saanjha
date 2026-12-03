@@ -1,8 +1,9 @@
-
+﻿
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { isAuthenticated } from '../api';
 import Navbar from '../components/Navbar';
+import ListingVideoManager from '../components/ListingVideoManager';
 
 const categories = [
   { label: 'Cycles', value: 'cycles' },
@@ -22,6 +23,7 @@ function MyListings() {
   const [form, setForm] = useState({
     title: '',
     category: 'Books',
+    condition: 'good',
     price: '',
     pickupPoint: '',
     description: '',
@@ -67,6 +69,7 @@ function MyListings() {
     setForm({
       title: item.title || '',
       category: item.category || 'books',
+      condition: item.condition || 'good',
       price: item.price ?? '',
       pickupPoint: item.pickupPoint || '',
       description: item.description || '',
@@ -81,6 +84,7 @@ function MyListings() {
     setForm({
       title: '',
       category: 'Books',
+      condition: 'good',
       price: '',
       pickupPoint: '',
       description: '',
@@ -126,6 +130,7 @@ function MyListings() {
     const formData = new FormData();
     formData.append('title', title);
     formData.append('category', form.category);
+    formData.append('condition', form.condition);
     formData.append('price', String(price));
     formData.append('pickupPoint', pickupPoint);
     formData.append('description', description);
@@ -139,6 +144,7 @@ function MyListings() {
       setForm({
         title: '',
         category: 'Books',
+        condition: 'good',
         price: '',
         pickupPoint: '',
         description: '',
@@ -166,7 +172,7 @@ function MyListings() {
     if (!/^\d{4}$/.test(code)) {
       setHandoverMessages((previous) => ({
         ...previous,
-        [reservation._id]: 'Enter the buyer’s valid 4-digit code.',
+        [reservation._id]: 'Enter the buyerâ€™s valid 4-digit code.',
       }));
       return;
     }
@@ -334,7 +340,7 @@ function MyListings() {
               <p style={{ margin: '6px 0' }}>
                 Status: {reservation.status}
                 {reservation.createdAt
-                  ? ` · ${new Date(reservation.createdAt).toLocaleString()}`
+                  ? ` Â· ${new Date(reservation.createdAt).toLocaleString()}`
                   : ''}
               </p>
               <p style={{ margin: '6px 0' }}>
@@ -349,7 +355,7 @@ function MyListings() {
                 <ul>
                   {reservation.journey.map((event) => (
                     <li key={event._id}>
-                      {event.event} · {new Date(event.createdAt).toLocaleString()}
+                      {event.event} Â· {new Date(event.createdAt).toLocaleString()}
                     </li>
                   ))}
                 </ul>
@@ -410,7 +416,24 @@ function MyListings() {
             </label>
 
             <label>
-              Price (₹)
+              Condition
+              <select
+                name="condition"
+                value={form.condition}
+                onChange={handleChange}
+                required
+                style={inputStyle}
+              >
+                <option value="new">New</option>
+                <option value="like-new">Like New</option>
+                <option value="good">Good</option>
+                <option value="fair">Fair</option>
+                <option value="poor">Poor</option>
+              </select>
+            </label>
+
+            <label>
+              Price (â‚¹)
               <input
                 name="price"
                 type="number"
@@ -533,7 +556,7 @@ function MyListings() {
                     }}
                     aria-label="No product photo"
                   >
-                    {item.emoji || '📦'}
+                    {item.emoji || 'ðŸ“¦'}
                   </div>
                 )}
 
@@ -549,7 +572,7 @@ function MyListings() {
                 </p>
 
                 <p>
-                  <strong>Price:</strong> ₹
+                  <strong>Price:</strong> â‚¹
                   {item.price ?? 'Not specified'}
                 </p>
 
@@ -588,6 +611,7 @@ function MyListings() {
                     Delete
                   </button>
                 </div>
+                <ListingVideoManager listing={item} onUploaded={refreshMyListings} />
               </article>
             );
           })}
@@ -628,6 +652,10 @@ const secondaryButtonStyle = {
 };
 
 export default MyListings;
+
+
+
+
 
 
 

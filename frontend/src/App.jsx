@@ -9,6 +9,8 @@ import MyListings from './pages/MyListings';
 import AdminModeration from './pages/AdminModeration';
 import ProfilePage from './pages/ProfilePage';
 import ContactPage from './pages/ContactPage';
+import ReportCenter from './pages/ReportCenter';
+import AdminReports from './pages/AdminReports';
 import { getStoredUser, isAuthenticated } from './api';
 
 function ProtectedRoute({ children }) {
@@ -45,7 +47,10 @@ function AdminRoute({ children }) {
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />`r`n      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/" element={<HomePage />} />
+      <Route path="/contact" element={<ContactPage />} />
+      <Route path="/reports" element={<ProtectedRoute><ReportCenter /></ProtectedRoute>} />
+      <Route path="/admin-reports" element={<AdminRoute><AdminReports /></AdminRoute>} />
 
       <Route path="/register" element={<AuthPage mode="register" />} />
       <Route path="/login" element={<AuthPage mode="login" />} />

@@ -136,14 +136,16 @@ export default function ListingDetails() {
               alt={item.title || 'Listed item'}
             />
           ) : (
-            <span>{item.emoji || '📦'}</span>
+            <span>{item.emoji || 'ðŸ“¦'}</span>
           )}
         </div>
 
         <div className="details-content">
-          <span className="category">
-            {item.category || 'Other'}
-          </span>
+          {item.category && item.category.trim().toLowerCase() !== (item.title || '').trim().toLowerCase() && (
+            <span className="category">
+              {item.category}
+            </span>
+          )}
 
           <h1>{item.title || 'Untitled item'}</h1>
 
@@ -157,15 +159,35 @@ export default function ListingDetails() {
             {item.description || 'No description available.'}
           </p>
 
+          {item.video?.url && (
+            <section aria-label="Listing video" style={{ margin: '18px 0' }}>
+              <h2>See this item</h2>
+              <video controls preload="metadata" src={item.video.url} style={{ width: '100%', maxHeight: 360, borderRadius: 12, background: '#17251b' }}>
+                Your browser does not support video playback.
+              </video>
+            </section>
+          )}
+          {isAuthenticated() && !isOwner && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 18 }}>
+              <Link to={`/reports?listingId=${item._id}`} className="report-link">Report this listing</Link>
+              {item.seller?._id && (
+                <Link to={`/reports?userId=${item.seller._id}`} className="report-link">Report this student</Link>
+              )}
+            </div>
+          )}
+
           <div className="details-info">
             <p>
               <strong>Pickup point:</strong>{' '}
               {item.pickupPoint || 'Campus pickup'}
             </p>
 
+
             <p>
-              <strong>Category:</strong>{' '}
-              {item.category || 'Other'}
+              <strong>Condition:</strong>{' '}
+              {item.condition
+                ? item.condition.replace('-', ' ').replace(/\b\w/g, (letter) => letter.toUpperCase())
+                : 'Not specified'}
             </p>
           </div>
 
@@ -234,3 +256,4 @@ export default function ListingDetails() {
     </>
   );
 }
+

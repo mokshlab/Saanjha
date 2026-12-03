@@ -73,6 +73,18 @@ This record describes the work merged from **M**. Backend features remain subjec
 - Manual verification on 14 November 2026 passed public privacy, reservation creation, buyer access, seller access, seller activity, cancellation privacy, five-minute expiry, expiry notification visibility, handover, unauthorized access, admin approval, admin rejection, the complete evaluator workflow, and the final backend security review.
 - Cloudinary code is integrated, but a real credential-backed upload remains to be verified.
 
+## N Frontend Contribution — implementation ready for human verification
+
+The following connected UI work has been added locally and must remain `HUMAN VERIFICATION PENDING` until the student and admin workflows are tested against the running backend:
+
+- Student report form and personal report history (`frontend/src/pages/ReportCenter.jsx`).
+- Listing and student reporting entry points from listing details.
+- Admin report queue with open/resolved/rejected filters and resolve/reject actions (`frontend/src/pages/AdminReports.jsx`).
+- Listing video upload UI with supported-format, 80 MB, and 90-second client checks, upload progress, and playback (`frontend/src/components/ListingVideoManager.jsx`).
+- Listing detail video playback and navigation links for student/admin reports.
+
+The local implementation has not yet been manually verified against real report records or Cloudinary credentials. Do not mark these tasks `DONE` until the end-to-end checks pass.
+
 ## Current Backlog
 
 | ID | Task | Area | Status | Acceptance check |

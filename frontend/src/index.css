@@ -4458,3 +4458,482 @@ body {
     color: #f3c878;
   }
 }
+
+/* Listing details reservation controls spacing */
+.details-content .primary-button {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 16px 0;
+}
+
+.details-content .primary-button + label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.details-content .primary-button + label select {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Listing details reservation controls spacing */
+.details-content .primary-button {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 16px 0;
+}
+
+.details-content .primary-button + label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+.details-content .primary-button + label select {
+  width: 100%;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* Listing report links */
+.details-content .report-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border: 1px solid #e3b8ae;
+  border-radius: 10px;
+  background: #fff8f6;
+  color: #a34f42;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.details-content .report-link:hover {
+  background: #fcebe7;
+  border-color: #c98273;
+}
+
+
+/* Listing details information card */
+.details-info {
+  display: grid;
+  gap: 0;
+  margin: 24px 0;
+  padding: 8px 18px;
+  border: 1px solid #e3e9df;
+  border-radius: 14px;
+  background: #f8faf6;
+}
+
+.details-info p {
+  margin: 0;
+  padding: 13px 0;
+  line-height: 1.5;
+}
+
+.details-info p + p {
+  border-top: 1px solid #e8ede5;
+}
+
+.details-info strong {
+  color: #344d3b;
+}
+
+/* Reservation controls */
+.details-content .primary-button {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 20px 0 22px;
+}
+
+.details-content .primary-button + label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 0 0 18px;
+  color: #344d3b;
+  font-weight: 600;
+}
+
+.details-content .primary-button + label select {
+  width: 100%;
+  max-width: 320px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #d5dfd0;
+  border-radius: 9px;
+  background: #fff;
+  color: #344d3b;
+}
+
+
+/* Report Center polish */
+.report-page {
+  max-width: 920px;
+}
+
+.report-card {
+  box-shadow: 0 10px 32px rgba(48, 76, 57, 0.06);
+  margin-bottom: 24px;
+}
+
+.report-card h2 {
+  color: #244b38;
+  font-size: 25px;
+  margin-bottom: 24px;
+}
+
+.report-form label {
+  display: block;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #344d3b;
+}
+
+.report-form input,
+.report-form select,
+.report-form textarea {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.report-form input:focus,
+.report-form select:focus,
+.report-form textarea:focus {
+  outline: none;
+  border-color: #34765a !important;
+  box-shadow: 0 0 0 3px rgba(52, 118, 90, 0.12);
+}
+
+.report-submit-button {
+  min-width: 170px;
+  font-weight: 700 !important;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.report-submit-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.report-submit-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed !important;
+}
+
+.report-card article {
+  padding: 18px 0 !important;
+}
+
+.report-card article strong {
+  color: #244b38;
+}
+
+
+/* Report Center - stronger visual redesign */
+.report-page {
+  max-width: 1000px !important;
+  padding: 48px 24px 80px !important;
+}
+
+.report-page > p:first-of-type {
+  color: #63816a !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase;
+}
+
+.report-page > h1 {
+  font-size: clamp(32px, 5vw, 46px) !important;
+  font-weight: 800 !important;
+  color: #244b38 !important;
+  margin-bottom: 12px !important;
+}
+
+.report-page > p:last-of-type {
+  color: #68776a;
+  font-size: 17px;
+}
+
+.report-card {
+  background: #ffffff !important;
+  border: 1px solid #dce8d9 !important;
+  border-radius: 22px !important;
+  padding: 32px !important;
+  margin-top: 26px !important;
+  box-shadow: 0 16px 45px rgba(43, 77, 54, 0.09) !important;
+}
+
+.report-card h2 {
+  font-size: 27px !important;
+  color: #244b38 !important;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #edf1e9;
+}
+
+.report-form label {
+  display: block !important;
+  margin: 20px 0 !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #344d3b !important;
+}
+
+.report-form input,
+.report-form select,
+.report-form textarea {
+  background: #fbfcf9 !important;
+  border: 1px solid #cfddca !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+  margin-top: 9px !important;
+  font-size: 15px !important;
+}
+
+.report-form textarea {
+  min-height: 135px;
+}
+
+.report-form input:focus,
+.report-form select:focus,
+.report-form textarea:focus {
+  background: #ffffff !important;
+  border-color: #34765a !important;
+  box-shadow: 0 0 0 4px rgba(52, 118, 90, 0.12) !important;
+  outline: none !important;
+}
+
+.report-submit-button {
+  min-width: 190px !important;
+  padding: 14px 25px !important;
+  border-radius: 30px !important;
+  background: #d94b88 !important;
+  color: white !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 5px 0 #efbfd2 !important;
+  transition: 0.2s ease !important;
+}
+
+.report-submit-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.report-card article {
+  background: #f8faf6;
+  border: 1px solid #e4ebe1 !important;
+  border-radius: 14px;
+  padding: 18px !important;
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .report-page {
+    padding: 28px 16px 50px !important;
+  }
+
+  .report-card {
+    padding: 20px !important;
+  }
+}
+
+
+/* Admin Reports Dashboard */
+.admin-reports-page {
+  max-width: 1150px !important;
+  padding: 48px 24px 80px !important;
+}
+
+.admin-reports-page h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  color: #244b38;
+  margin: 12px 0;
+}
+
+.admin-reports-page > p {
+  color: #68776a;
+  line-height: 1.6;
+}
+
+.admin-report-filters button {
+  padding: 11px 22px !important;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.admin-report-filters button:hover {
+  transform: translateY(-2px);
+  border-color: #34765a !important;
+}
+
+.admin-report-card {
+  padding: 26px !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 28px rgba(43, 77, 54, 0.06);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.admin-report-card:hover {
+  box-shadow: 0 12px 32px rgba(43, 77, 54, 0.10);
+  transform: translateY(-2px);
+}
+
+.admin-report-card h2 {
+  color: #244b38;
+}
+
+.admin-report-card p {
+  line-height: 1.6;
+  color: #526457;
+}
+
+.admin-report-card textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 9px !important;
+  padding: 13px !important;
+  border: 1px solid #cfddca !important;
+  border-radius: 10px !important;
+  font: inherit;
+  resize: vertical;
+}
+
+.admin-report-card textarea:focus {
+  outline: none;
+  border-color: #34765a !important;
+  box-shadow: 0 0 0 3px rgba(52, 118, 90, 0.12);
+}
+
+.admin-report-card button {
+  padding: 11px 19px !important;
+  border-radius: 10px !important;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.admin-report-card button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.admin-report-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+/* Community Safety / Report Concern Section */
+.community-safety-section {
+  max-width: 1150px;
+  margin: 55px auto 65px;
+  padding: 0 24px;
+}
+
+.community-safety-content {
+  position: relative;
+  overflow: hidden;
+  padding: 48px 52px;
+  border: 1px solid #d8e5d2;
+  border-radius: 24px;
+  background: linear-gradient(120deg, #edf4e9, #f8f7ed);
+}
+
+.community-safety-content .eyebrow {
+  color: #55775a;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.community-safety-content h2 {
+  max-width: 650px;
+  margin: 14px 0;
+  color: #244b38;
+  font-size: clamp(26px, 4vw, 38px);
+  line-height: 1.2;
+}
+
+.community-safety-content p {
+  max-width: 650px;
+  margin: 0 0 25px;
+  color: #647466;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.community-safety-content .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+
+@media (max-width: 600px) {
+  .community-safety-section {
+    margin: 35px auto 45px;
+    padding: 0 16px;
+  }
+
+  .community-safety-content {
+    padding: 30px 24px;
+    border-radius: 18px;
+  }
+}
+
+/* Light sage Report a Listing button */
+.details-content .report-link {
+  background: #edf4e9 !important;
+  color: #42694b !important;
+  border: 1px solid #cbdcc8 !important;
+}
+
+.details-content .report-link:hover {
+  background: #e1eddd !important;
+  border-color: #a9c5a6 !important;
+  color: #315b3c !important;
+}
+
+/* Yellow Report a Listing button */
+.details-content .report-link {
+  background: #fff4cc !important;
+  color: #806000 !important;
+  border: 1px solid #f0d98a !important;
+}
+
+.details-content .report-link:hover {
+  background: #ffebad !important;
+  border-color: #e6c65e !important;
+  color: #705000 !important;
+}
+
+/* Pastel yellow Report a Concern button */
+.community-safety-content a.primary-button {
+  background: #fff0b8 !important;
+  color: #765900 !important;
+  border: 1px solid #ead27a !important;
+  box-shadow: 0 5px 0 #e8d58e !important;
+}
+
+.community-safety-content a.primary-button:hover {
+  background: #ffe69a !important;
+  color: #654b00 !important;
+  border-color: #dfc15d !important;
+}
