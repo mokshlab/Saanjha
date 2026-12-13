@@ -31,7 +31,9 @@ The frontend provides the user interface for browsing listings, managing items, 
 - Contact page connected to the backend contact-message route.
 - Listing detail, reservation, confirmation, My Reservations, and My Listings handover views are connected to the reservation APIs.
 - Reservation cancellation, expiry refresh, notifications, seller handover controls, seller-side buyer contact display, and structured buyer meet-up details are implemented and manually verified.
-- Report and video-upload backend endpoints exist; the connected report screens and video controls are still pending.
+- Student report submission and personal report history are connected to the report API.
+- Admin report review supports open/resolved/rejected filters and resolve/reject actions.
+- Listing owners can upload one optional video; listing details and My Listings support video playback and management.
 
 ### Admin Moderation
 - Admin moderation UI loads pending listings from the backend.
@@ -40,7 +42,7 @@ The frontend provides the user interface for browsing listings, managing items, 
 - Approval and rejection behavior has been manually verified.
 
 ### Route Protection
-- Frontend route checks for selected pages, including profile, listings, reservations, and reservation confirmation.
+- Frontend route checks protect profile, listings, reservations, report submission, admin reports, and reservation confirmation.
 
 ## Technology Stack
 
@@ -49,8 +51,8 @@ The frontend provides the user interface for browsing listings, managing items, 
 - JavaScript
 - CSS
 - React Router
-- Browser localStorage for remaining demo-only views
-- Axios for connected auth and listing API calls
+- Browser localStorage for JWT session and profile display data
+- Axios for connected API calls
 
 ## Project Structure
 
@@ -60,11 +62,16 @@ frontend/
 │   ├── pages/
 │   │   ├── AuthPage.jsx
 │   │   ├── AdminModeration.jsx
+│   │   ├── AdminReports.jsx
 │   │   ├── ListingDetails.jsx
 │   │   ├── MyListings.jsx
 │   │   ├── MyReservations.jsx
 │   │   ├── ProfilePage.jsx
+│   │   ├── ReportCenter.jsx
 │   │   └── ReservationConfirmation.jsx
+│   ├── components/
+│   │   ├── ListingForm.jsx
+│   │   └── ListingVideoManager.jsx
 │   ├── App.jsx
 │   ├── HomePage.jsx
 │   ├── index.css
@@ -93,9 +100,9 @@ Open the local URL printed by Vite in your terminal.
 
 ### Environment Configuration
 
-The repository's existing setup documentation specifies that the Vite development server and API proxy read configuration from the root `.local/.env` file.
+The Vite development server and API proxy read configuration from the root `.local/.env` file.
 
-If this configuration is still used by the current frontend, configure the following variables there before starting the development server:
+Configure the following variables there before starting the development server:
 
 - `VITE_FRONTEND_PORT`
 - `VITE_BACKEND_URL`
@@ -109,7 +116,9 @@ Use the values supplied by the project team. Do not commit secrets or private cr
 - OTP delivery uses SMTP when configured and prints a four-digit development fallback when delivery is unavailable.
 - Reservation, expiry, notification, privacy, and handover screens use the backend APIs and have passed the connected evaluator workflow.
 - Admin moderation is API-connected and the owner has verified approval and rejection behavior.
-- Reports and video upload currently have backend support only; their frontend workflows are not complete.
+- Report submission and admin review were browser-tested against a temporary in-memory backend. Owner-run final rehearsal is still recommended.
+- Video upload and playback UI is integrated with the backend route. A real Cloudinary upload/playback has not been verified.
+- Listing images can use local storage when Cloudinary is not configured; video uploads require Cloudinary.
 - Frontend route checks do not replace backend authorization.
 - API connectivity and persistent database behavior require owner verification before deployment.
 
@@ -127,9 +136,9 @@ M's final integration work connected the frontend to the backend for:
 - The complete reservation, cancellation, expiry, notification, and handover journey passed manual verification.
 - Participant-only pickup/contact visibility passed manual verification on 14 November 2026.
 - The temporary five-minute reservation option passed expiry and notification verification.
-- Build and verify report submission/review screens and video upload/playback controls.
-- Verify real Cloudinary uploads and fallback behavior.
+- Verify real Cloudinary video upload/playback, accepted limits, and failed-upload behavior.
 - Run and record the reservation concurrency experiment with live test credentials.
+- Rehearse the final evaluator workflow with clean accounts and data.
 - Add robust loading, empty, and error states.
 - Add automated frontend tests and end-to-end testing with the integrated backend.
 

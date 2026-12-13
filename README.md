@@ -45,7 +45,9 @@ The current build includes:
 - Atomic reservation and one-active-reservation enforcement
 - Reservation duration presets, expiry, cancellation, notifications, and handover confirmation
 - Item journey history, focused backend tests, and a concurrency experiment runner
-- Optional Cloudinary media storage with local development fallback
+- Student report submission/history and admin report review
+- Optional listing video upload and playback, with Cloudinary required for video storage
+- Optional Cloudinary image storage with local development fallback
 
 ## M Contribution Summary
 
@@ -57,7 +59,7 @@ The merged implementation includes substantial work completed by **M** across th
 - Frontend-connected reservation creation, cancellation, reservation history, lifecycle activity, expiry notifications, seller handover controls, and participant-only pickup/contact visibility.
 - HTTP integration tests, rollback tests, privacy/activity tests, backend validation, frontend lint/build validation, and final-phase project documentation.
 
-The current branch contains the authentication, listing, reservation, transaction, notification, handover, reports, and video-upload backend work. The connected reservation and handover workflow has been manually verified, including expiry notification visibility.
+The report and listing-video screens were contributed by **N** and are now integrated with their backend routes. The report submission and admin review flow was browser-tested against a temporary in-memory backend. The reservation and handover workflow has also been manually verified, including expiry notification visibility.
 
 ## Final Evaluation Guide
 
@@ -80,23 +82,25 @@ The owner manually verified the following on 14 November 2026:
 
 Earlier manual checks also passed for registration, terminal OTP fallback, OTP login/logout, two-image listing submission with price `0`, My Listings visibility, sensitive edit approval, and responsive desktop/mobile layouts.
 
+Backend tests pass **27/27**; frontend lint and production build pass. The build reports a non-blocking JavaScript chunk-size warning (about 665 kB).
+
 ### Remaining before final delivery
 
-- Connect and verify the student report UI, admin report review UI, and video upload/playback UI.
-- Real Cloudinary upload and local fallback verification.
+- Owner-run final rehearsal of the report submission and admin review workflow.
+- Real Cloudinary video upload/playback and upload-failure verification; no credential-backed provider test has been completed.
 - Reservation concurrency evidence.
-- Deployment, environment, database, media, and demo evidence.
+- Deployment, persistent database, media, and demo evidence.
 
-## Final-Phase Development Priorities
+## Final-Evaluation Priorities
 
-The mid-term phase is complete. The remaining work is focused on final evaluator features, in this order:
+The core evaluator flow is implemented. Focus the remaining time on verification and evidence, not adding optional features:
 
-1. Connect and verify the reports and video user interfaces.
-2. Verify the real Cloudinary upload and local fallback behavior.
+1. Rehearse the core flow and report review with clean student/admin accounts.
+2. Verify video upload with configured Cloudinary credentials, including the failure path.
 3. Run and record the reservation concurrency experiment.
-4. Prepare deployment, environment, database, media, and demo evidence.
+4. Confirm deployment configuration, persistent database, admin access, and demo data.
 
-Wanted Board, advanced search experiments, visual redesign, and bundle optimization are not current final-phase priorities.
+Wanted Board, search experiments, visual redesign, and bundle optimization are deferred unless the evaluator explicitly requires them.
 
 ### Simple final test workflow
 
@@ -110,8 +114,10 @@ Wanted Board, advanced search experiments, visual redesign, and bundle optimizat
 8. Confirm the reservation duration, cancellation behavior, lifecycle activity, and participant-only pickup/contact visibility.
 9. Select the temporary **5 minutes** option, wait for expiry, and confirm the listing becomes available again with a notification. **PASS**.
 10. Reserve again, complete the handover using the code, and confirm the listing becomes sold.
-11. Run backend checks with `cd backend` and `npm test`.
-12. Run the frontend production check with `cd frontend` and `npm run build`.
+11. Submit a report as a student, then review and resolve/reject it as an admin.
+12. If Cloudinary is configured, upload a short listing video and verify playback; do not claim this is verified until tested against the real provider.
+13. Run backend checks with `cd backend` and `npm test`.
+14. Run frontend checks with `cd frontend`, `npm run lint`, and `npm run build`.
 
 Record each result as **PASS**, **FAIL**, or **BLOCKED**. The complete path through step 10 has been manually recorded as **PASS**.
 
@@ -157,4 +163,4 @@ When SMTP is unavailable in development, the backend prints the four-digit OTP i
 - [PROJECT_MASTER_CONTEXT_v2.txt](PROJECT_MASTER_CONTEXT_v2.txt) - complete product, academic, architecture, and risk context.
 - [frontend/README.md](frontend/README.md) - frontend implementation notes.
 
-The project is being developed in small, verifiable phases. The verified evaluator path currently covers authentication, listing approval, reservation lifecycle, privacy, expiry notifications, handover, and moderation. Reports and video upload have backend support; their connected frontend workflows remain pending.
+The verified evaluator path covers authentication, listing approval, reservation lifecycle, privacy, expiry notifications, handover, and moderation. Report submission and admin review are integrated and were tested in an isolated local setup. Video upload/playback is integrated, but real Cloudinary behavior remains unverified.

@@ -1,11 +1,11 @@
 ================================================================
 PROJECT MASTER CONTEXT: SAANJHA
-Self-contained product, academic, technical, and AI working context
+Self-contained product, academic, technical, and handoff context
 ================================================================
 
 HOW TO USE THIS FILE
 
-- This file is the main context source for future AI sessions.
+- This file is the main context source for future project work.
 - Treat [LOCKED] decisions as fixed unless the user explicitly changes them.
 - Treat [CURRENT] as implemented and checked in the present codebase.
 - Treat [PLANNED] as intended work that must not be described as complete.
@@ -184,7 +184,7 @@ Price, pickup-point, and book-detail edit behavior is currently flexible and sho
 5. CURRENT IMPLEMENTED STATUS [CURRENT]
 ----------------------------------------------------------------
 
-The current code is a merged evaluator build. It implements authentication, listing, moderation, reservation, notification, handover, reports, and video-upload backend flows. The connected reports and video frontend workflows are still incomplete.
+The current GitHub `main` build includes authentication, listings, moderation, reservations, notifications, handover, reports, and listing video upload/playback. Report submission and admin review are connected and passed an isolated browser test against a temporary in-memory backend. Real Cloudinary video upload/playback remains unverified.
 
 ### Backend currently implemented
 
@@ -238,11 +238,13 @@ The current code is a merged evaluator build. It implements authentication, list
 - Frontend password requirements and four-digit OTP input with development terminal fallback.
 - Backend-connected listing submission with two-image validation and zero-price support.
 - Backend-backed My Listings retrieval and seller editing.
+- Student report submission/history and admin report review.
+- Optional listing-video upload from the listing form or My Listings, with playback on listing details.
 - API proxy to backend port 3101.
 - Frontend development port 5174.
-- Clear placeholder messaging when the backend is unavailable.
+- Demo fallback when the public listings API is unavailable.
 
-The frontend reservation, activity, and handover screens are connected to the backend APIs and the complete evaluator workflow has been manually verified. Admin moderation approval and rejection are also verified. Reports and video upload currently have backend support only; their connected frontend workflows remain incomplete.
+The reservation, activity, and handover screens are connected to the backend and the evaluator workflow has passed manual verification. Admin moderation approval and rejection are also verified. The report flow passed an isolated browser/API test; the owner should rehearse it with clean accounts. Video UI/API integration is present, but a real Cloudinary upload and playback have not been verified. Listing images can use local storage without Cloudinary; video upload requires Cloudinary.
 
 ### Working page plan [PLANNED]
 
@@ -259,7 +261,7 @@ The practical target is 9 core pages/views plus 1 optional view. A page may be a
 9. Admin Moderation - pending listings, approval/rejection, reports, and user controls.
 10. Wanted Board - optional; add only after the core nine are reliable.
 
-Browse Listings, authentication, listing submission, My Listings, contact messaging, and admin moderation have working implementation surfaces. Reservation and handover views are connected to the backend but require final owner workflow verification before they are presented as fully complete.
+Browse Listings, authentication, listing submission, My Listings, contact messaging, admin moderation, report review, and listing-video controls have implementation surfaces. Reservation and handover workflows have been manually verified. Final owner-run rehearsal is still recommended before the evaluation.
 
 ### Current default administrator
 
@@ -273,15 +275,15 @@ ADMIN_PASSWORD=<private local value>
 The real development value belongs only in the ignored local team context and `.local/.env`. It must be changed before deployment.
 
 ----------------------------------------------------------------
-6. NOT YET IMPLEMENTED [PLANNED]
+6. REMAINING VERIFICATION AND DELIVERY WORK
 ----------------------------------------------------------------
 
-The mid-term phase is complete. These are the remaining final-phase product tasks, ordered by evaluation and project necessity:
+Core features are implemented. The remaining work is verification and delivery preparation:
 
-1. Connect and verify the student report UI, admin report review UI, and video upload/playback UI.
-2. Verify real Cloudinary upload, local fallback, accepted limits, and failure cleanup.
-3. Run and record reservation concurrency evidence.
-4. Prepare final deployment configuration, persistent database verification, clean demo data, and evaluation evidence.
+1. Rehearse student report submission and admin review with clean accounts.
+2. Verify real Cloudinary video upload/playback, accepted limits, and failed-upload cleanup.
+3. Run and record the reservation concurrency experiment.
+4. Confirm deployment configuration, persistent database, admin access, clean demo data, and evaluation evidence.
 
 Wanted Board, search experiments, visual redesign, and bundle optimization remain deferred.
 
@@ -291,10 +293,10 @@ Do not describe these features as working in a synopsis or presentation until th
 6A. FINAL-PHASE M IMPLEMENTATION ORDER
 ----------------------------------------------------------------
 
-M owns the backend contracts and data behavior. N or H may be needed for connected interface work and real workflow evidence.
+M owns backend contracts and data behavior. N contributed the report and video interfaces. The remaining work is owner verification and evidence.
 
-1. Support N/H while they connect and verify the report and video interfaces.
-2. Verify Cloudinary with real non-committed credentials and preserve the local development fallback.
+1. Rehearse the report workflow with clean student and admin accounts.
+2. Verify Cloudinary video upload/playback with real non-committed credentials; document the upload failure behavior.
 3. Run the concurrency experiment and record truthful raw results.
 4. Freeze the feature scope and prepare the final environment and demo evidence.
 
@@ -459,21 +461,20 @@ The Wanted Board is the first feature to reduce if the reservation journey or ex
 - Atlas free tier performance is constrained; timing results should not be generalized.
 - Synthetic experiment data cannot prove actual student behavior.
 - Cloudinary limits, file validation, and backend upload security must be tested before media is called production-ready.
-- Reports and video routes are backend foundations only; do not present them as complete user-facing workflows until their frontend paths are connected and verified.
+- Report and video interfaces are connected. The report workflow has an isolated test; do not claim real Cloudinary video behavior until the provider is tested.
 - Automated tests should be added before the reservation experiment, not after the final presentation.
 
 ----------------------------------------------------------------
 12. NEXT WORK ORDER
 ----------------------------------------------------------------
 
-1. Connect and verify report submission and admin report review UI.
-2. Connect and verify video upload, preview, and playback UI.
-3. Verify real Cloudinary upload, local fallback, limits, and cleanup.
-4. Build E1 concurrency measurement evidence.
-5. Prepare deployment, demo data, and final evaluation evidence.
+1. Rehearse report submission and admin review with clean accounts.
+2. Verify real Cloudinary video upload, playback, limits, and failure cleanup.
+3. Run E1 and record concurrency results.
+4. Prepare deployment, demo data, and final evaluation evidence.
 
 ----------------------------------------------------------------
-13. RULES FOR FUTURE AI SESSIONS
+13. RULES FOR FUTURE PROJECT SESSIONS
 ----------------------------------------------------------------
 
 - Read this file and README.md before changing architecture or scope.
@@ -503,5 +504,5 @@ The current local implementation contains the following implementation work comp
 - Manual verification: public pickup privacy, reservation creation, buyer access, seller access, seller activity history, cancellation privacy, five-minute expiry, handover, unauthorized access, admin approval, and admin rejection passed on 14 November 2026. Seller activity now displays the selected duration and reserved-until time.
 - Verification: HTTP route integration tests, transaction rollback tests, privacy/activity tests, backend syntax checks, frontend lint/build checks, and project status/documentation updates.
 
-M's reports and video backend work is pushed to `origin/moksh`. The reservation evaluator journey and privacy/activity screens are manually verified. Real Cloudinary upload and the connected reports/video frontend workflows still require verification.
+M's reports and video backend work and N's report/video interfaces are integrated in the current GitHub `main` build. The report flow passed an isolated browser/API test. The reservation evaluator journey and privacy/activity screens are manually verified. Real Cloudinary video upload/playback and concurrency evidence remain outstanding.
 ================================================================

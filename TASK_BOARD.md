@@ -15,9 +15,9 @@ Public-safe project tracking for the evaluator demo. Do not add credentials, pri
 
 | ID | Area | Owner | Current focus |
 |---|---|---|---|
-| UI-01 | Frontend and UX | N | Auth screens, listing form, browse/search, responsive evaluator flow |
-| API-01 | Backend and data | M | Backend, data, connected workflow integration, and final evaluator readiness |
-| EXP-01 | Experiments and integration | H | Tests, concurrency experiment, search experiment, demo evidence |
+| UI-01 | Frontend and UX | N | Frontend flows are integrated; support final UI verification as needed |
+| API-01 | Backend and data | M | Feature verification, media checks, and final evaluator readiness |
+| EXP-01 | Experiments and integration | H | Concurrency evidence and demo preparation |
 
 ## M Contribution Record
 
@@ -64,18 +64,20 @@ This record describes the work merged from **M**. Backend features remain subjec
 - Added transaction rollback testing.
 - Added privacy and reservation-activity integration tests.
 - Repeatedly validated backend tests, backend syntax, frontend lint, frontend production builds, and diff checks.
-- Updated the project README, task board, and AI project context with final-phase priorities and contribution evidence.
+- Updated the project README, task board, and project context with current status and verification evidence.
 
 ### Current contribution evidence
 
 - Backend automated suite currently passes **27/27 tests**.
-- Frontend lint and production build currently pass.
+- Frontend lint and production build pass; Vite reports a non-blocking JavaScript chunk-size warning at about 665 kB.
 - Manual verification on 14 November 2026 passed public privacy, reservation creation, buyer access, seller access, seller activity, cancellation privacy, five-minute expiry, expiry notification visibility, handover, unauthorized access, admin approval, admin rejection, the complete evaluator workflow, and the final backend security review.
-- Cloudinary code is integrated, but a real credential-backed upload remains to be verified.
+- Student report submission and admin review were browser-tested end-to-end against a temporary in-memory backend.
+- The report UI was checked at mobile width; the no-horizontal-overflow check passed.
+- Cloudinary video upload/playback against real credentials remains unverified.
 
-## N Frontend Contribution — implementation ready for human verification
+## N Frontend Contribution — integrated
 
-The following connected UI work has been added locally and must remain `HUMAN VERIFICATION PENDING` until the student and admin workflows are tested against the running backend:
+The following UI work is integrated in the current build:
 
 - Student report form and personal report history (`frontend/src/pages/ReportCenter.jsx`).
 - Listing and student reporting entry points from listing details.
@@ -83,7 +85,7 @@ The following connected UI work has been added locally and must remain `HUMAN VE
 - Listing video upload UI with supported-format, 80 MB, and 90-second client checks, upload progress, and playback (`frontend/src/components/ListingVideoManager.jsx`).
 - Listing detail video playback and navigation links for student/admin reports.
 
-The local implementation has not yet been manually verified against real report records or Cloudinary credentials. Do not mark these tasks `DONE` until the end-to-end checks pass.
+The report submission/review flow has passed an isolated browser test and backend route tests. The owner should still rehearse it with clean accounts before the evaluation. The video UI and API are integrated, but real Cloudinary upload/playback and failed-upload cleanup have not been verified.
 
 ## Current Backlog
 
@@ -92,14 +94,15 @@ The local implementation has not yet been manually verified against real report 
 | AUTH-01 | Build student registration/login/OTP screens | UI/API | DONE | Registration, campus email validation, password policy, four-digit OTP, JWT session, and logout passed manual verification |
 | LIST-01 | Build listing creation and edit form | UI | DONE | Authenticated submission accepts at least two images, categories, condition, and zero price; manual verification passed |
 | LIST-03 | Add listing edit approval rules | API | DONE | Sensitive edits leave discovery until admin approval; manual verification passed |
-| LIST-02 | Add Cloudinary backend media upload | API | REVIEW | Configured Cloudinary stores accepted media; blank credentials use the local fallback |
+| LIST-02 | Implement Cloudinary media handling | API | REVIEW | Image local fallback is implemented; real Cloudinary video verification is tracked under MEDIA-01 |
 | MOD-01 | Build admin moderation screen | UI/API | DONE | Admin approval and rejection behavior passed manual verification |
-| RES-01 | Design Reservation and ItemJourney models | API | REVIEW | Schema supports one active reservation, expiry, and history |
+| RES-01 | Design Reservation and ItemJourney models | API | DONE | Schema supports one active reservation, expiry, and history |
 | RES-02 | Implement atomic first-come-first-served reservation | API | REVIEW | Concurrent attempts produce at most one winner |
 | RES-03 | Add expiry and cancellation notifications | API/UI | DONE | Expiry/cancellation notifications are surfaced in My Reservations and refreshed automatically; manual verification passed |
 | HAND-01 | Add buyer code and seller confirmation | API/UI | DONE | Seller enters the buyer's code through My Listings; successful entry marks listing sold and records handover |
-| TEST-01 | Add core reservation tests | EXP | REVIEW | Core listing, reservation, handover, expiry, and transaction rollback invariants are tested |
+| TEST-01 | Add core reservation tests | EXP | DONE | Core listing, reservation, handover, expiry, and transaction rollback invariants are covered |
 | EXP-01 | Run reservation concurrency experiment | EXP | REVIEW | Runner reports raw status counts and winner count for supplied tokens |
+| MEDIA-01 | Verify real Cloudinary video workflow | API/UI | HUMAN VERIFICATION PENDING | Upload and play a valid video with real credentials; check size/duration rejection and failure cleanup |
 | EXP-02 | Add campus-word search comparison | EXP | BACKLOG | Held-out queries produce transparent metrics |
 | WANT-01 | Build Wanted Board | UI/API | BACKLOG | Only start after reservation flow is reliable |
 | DEMO-01 | Prepare evaluator demo evidence | EXP | HUMAN VERIFICATION PENDING | Register/list/approve/search/reserve/handover path is rehearsed |
@@ -112,20 +115,20 @@ The mid-term phase is complete. M should now focus on feature completion for the
 |---|---|---|---|
 | P0 | Complete the real reservation evaluator workflow | DONE | Two student accounts and one admin completed registration, listing approval, reservation, cancellation, five-minute expiry, notification, handover, and sold-state checks |
 | P0 | Verify private pickup and contact visibility | DONE | Public, buyer, seller, cancelled, and expired account checks passed manually on 14 November 2026 |
-| P1 | Add user reports and admin review | REVIEW | M backend report model/API is implemented and tested; N report screens and H integration evidence remain |
+| P1 | Rehearse reports and admin review | HUMAN VERIFICATION PENDING | API/UI are integrated; isolated browser and route tests pass; owner should rehearse with clean accounts |
 | P1 | Complete reservation activity and notification visibility | DONE | Buyer and seller can see relevant reservation, cancellation, expiry, and handover history; expiry notification visibility passed manual verification |
-| P1 | Verify and harden Cloudinary media flow | REVIEW | M video schema/upload endpoint and 80MB/90-second limits are implemented; N video UI, real Cloudinary upload, cleanup, and workflow verification remain |
+| P1 | Verify Cloudinary video flow | HUMAN VERIFICATION PENDING | Backend/UI are integrated; test upload, playback, limits, and cleanup against real credentials |
 | P1 | Run reservation concurrency evidence | REVIEW | Concurrent attempts produce one winner and a consistent final listing state, with raw results recorded |
 | P2 | Final deployment and demo readiness | BACKLOG | Environment, Atlas persistence, admin access, media storage, clean demo data, and final evidence are ready |
 
 ## Remaining Important M Tasks
 
-1. Support N/H while they connect and verify report and video workflows.
-2. Verify real Cloudinary upload, local fallback, file limits, and failed-upload cleanup.
+1. Rehearse student report submission and admin review with clean accounts.
+2. Verify real Cloudinary video upload/playback, limits, and failed-upload cleanup.
 3. Run the reservation concurrency experiment and save truthful raw results.
 4. Prepare deployment readiness: Atlas persistence, production environment, admin setup, media, and clean demo data.
 
-Reports/admin review is in progress: M's protected backend API is implemented; the student report form, admin review UI, and end-to-end evidence remain.
+Reports/admin review are integrated and passed an isolated end-to-end check; final owner rehearsal remains. Video upload/playback is integrated, but real Cloudinary verification remains.
 
 Wanted Board, search experiments, bundle optimization, and broad refactoring remain deferred.
 
@@ -140,21 +143,21 @@ Wanted Board, search experiments, bundle optimization, and broad refactoring rem
 - Keep the current demo path more important than optional polish.
 - M, N, and H may work on any area when coordinated; the named owner remains responsible for final integration and verification.
 
-## Mid-term Delivery Rules
+## Demo and Release Rules
 
-- AI reports each teammate's milestone with task IDs, changed files, proving commands, manual checks, and remaining gaps.
-- A feature stays `REVIEW` or `HUMAN VERIFICATION PENDING` until the owner confirms the connected workflow. AI must not claim teammate satisfaction.
+- Record changed files, proving commands, manual checks, and remaining gaps for each milestone.
+- A feature stays `REVIEW` or `HUMAN VERIFICATION PENDING` until the owner confirms the connected workflow. Do not claim teammate sign-off without confirmation.
 - Keep commits small and truthful. Push a verified milestone soon after it is complete instead of combining many days of work or inventing dates.
 - Before a push, review the staged file list and exclude secrets, `.local/`, dependencies, builds, uploads, and unrelated pending work.
 - Every feature demo must state the expected user result, run its narrowest automated check, run the real workflow where possible, and record pass/fail/blocker evidence.
-- When a dated push is requested, ask for the exact date, time, timezone, branch, files, and short commit message. Never infer or fabricate a timeline.
+- Use a short, clear commit message. Never infer or fabricate dates or test results.
 
 ## Pushed Scope Check
 
-The current merged scope contains the reservation models, atomic reservation endpoint, expiry/cancellation/handover implementation, notifications, database-readiness fix, listing-edit rules, reports API, video-upload backend, focused tests, optional Cloudinary storage, the concurrency runner, admin listing management, seller deletion protection, contact messaging, password policy, four-digit OTP handling, and frontend reservation/handover API integration. Reports and video still require connected frontend work and workflow verification.
+The current GitHub `main` scope includes authentication, listings and moderation, reservations and handover, reports and admin review, listing video UI/API, focused tests, the concurrency runner, and contact messaging. Report review passed an isolated test; real Cloudinary video upload and concurrency experiment evidence remain outstanding.
 
 No task in this scope is marked `DONE` without owner verification.
 
 ## Current Evaluator Boundary
 
-The merged project contains the backend reservation and handover APIs, reports API, video-upload backend, backend tests, the concurrency runner, frontend-connected authentication, listing, reservation, and handover flows, password guidance, four-digit OTP handling, contact messaging, admin listing management, and API-connected admin moderation. Reports and video still require connected frontend work and workflow verification.
+The current build contains connected authentication, listing, reservation, handover, report, and admin moderation workflows, plus listing video upload/playback UI. Real Cloudinary video verification, reservation concurrency evidence, deployment readiness, and final owner-run rehearsal remain before delivery.
