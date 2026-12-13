@@ -30,6 +30,20 @@ function ProtectedRoute({ children }) {
   return children;
 }
 
+function StudentRoute({ children }) {
+  const location = useLocation();
+
+  if (!isAuthenticated()) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  }
+
+  if (getStoredUser()?.role !== 'student') {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
 function AdminRoute({ children }) {
   const location = useLocation();
 
@@ -49,7 +63,7 @@ function App() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/contact" element={<ContactPage />} />
-      <Route path="/reports" element={<ProtectedRoute><ReportCenter /></ProtectedRoute>} />
+      <Route path="/reports" element={<StudentRoute><ReportCenter /></StudentRoute>} />
       <Route path="/admin-reports" element={<AdminRoute><AdminReports /></AdminRoute>} />
 
       <Route path="/register" element={<AuthPage mode="register" />} />

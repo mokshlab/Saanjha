@@ -1,4 +1,4 @@
-﻿
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import api, { isAuthenticated } from '../api';
@@ -172,7 +172,7 @@ function MyListings() {
     if (!/^\d{4}$/.test(code)) {
       setHandoverMessages((previous) => ({
         ...previous,
-        [reservation._id]: 'Enter the buyerâ€™s valid 4-digit code.',
+        [reservation._id]: "Enter the buyer's valid 4-digit code.",
       }));
       return;
     }
@@ -340,7 +340,7 @@ function MyListings() {
               <p style={{ margin: '6px 0' }}>
                 Status: {reservation.status}
                 {reservation.createdAt
-                  ? ` Â· ${new Date(reservation.createdAt).toLocaleString()}`
+                  ? ` \u00B7 ${new Date(reservation.createdAt).toLocaleString()}`
                   : ''}
               </p>
               <p style={{ margin: '6px 0' }}>
@@ -355,7 +355,7 @@ function MyListings() {
                 <ul>
                   {reservation.journey.map((event) => (
                     <li key={event._id}>
-                      {event.event} Â· {new Date(event.createdAt).toLocaleString()}
+                      {event.event} {'\u00B7'} {new Date(event.createdAt).toLocaleString()}
                     </li>
                   ))}
                 </ul>
@@ -433,7 +433,7 @@ function MyListings() {
             </label>
 
             <label>
-              Price (â‚¹)
+              Price ({'\u20B9'})
               <input
                 name="price"
                 type="number"
@@ -556,7 +556,7 @@ function MyListings() {
                     }}
                     aria-label="No product photo"
                   >
-                    {item.emoji || 'ðŸ“¦'}
+                    {item.emoji || '\u{1F4E6}'}
                   </div>
                 )}
 
@@ -572,7 +572,7 @@ function MyListings() {
                 </p>
 
                 <p>
-                  <strong>Price:</strong> â‚¹
+                  <strong>Price:</strong> {'\u20B9'}
                   {item.price ?? 'Not specified'}
                 </p>
 
@@ -652,10 +652,3 @@ const secondaryButtonStyle = {
 };
 
 export default MyListings;
-
-
-
-
-
-
-

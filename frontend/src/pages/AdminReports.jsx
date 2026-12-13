@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Navbar from '../components/Navbar';
 import api from '../api';
 
@@ -9,19 +9,25 @@ export default function AdminReports() {
   const [reports, setReports] = useState([]);
   const [notes, setNotes] = useState({});
   const [message, setMessage] = useState('');
+  const [loadError, setLoadError] = useState('');
+  const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState('');
 
-  async function loadReports() {
+  const loadReports = useCallback(async () => {
+    setLoading(true);
+    setLoadError('');
     try {
       const response = await api.get('/admin/reports', { params: status === 'all' ? {} : { status } });
       setReports(response.data.reports || []);
       setMessage('');
     } catch (error) {
-      setMessage(error.response?.data?.message || 'Could not load reports.');
+      setLoadError(error.response?.data?.message || 'Could not load reports.');
+    } finally {
+      setLoading(false);
     }
-  }
+  }, [status]);
 
-  useEffect(() => { loadReports(); }, [status]);
+  useEffect(() => { loadReports(); }, [loadReports]);
 
   async function review(report, nextStatus) {
     setBusyId(report._id);
@@ -50,7 +56,7 @@ export default function AdminReports() {
           ))}
         </div>
         {message && <p role="status" aria-live="polite">{message}</p>}
-        {reports.length === 0 ? <section style={panel}><h2>No reports found</h2><p>There are no reports in this filter.</p></section> : (
+        {loading ? <p role="status">Loading reports...</p> : loadError ? <p role="alert">{loadError}</p> : reports.length === 0 ? <section style={panel}><h2>No reports found</h2><p>There are no reports in this filter.</p></section> : (
           <div style={{ display: 'grid', gap: 16 }}>
             {reports.map((report) => (
               <article className="admin-report-card" key={report._id} style={panel}>

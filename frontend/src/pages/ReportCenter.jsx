@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import api from '../api';
 import Navbar from '../components/Navbar';
@@ -26,18 +26,20 @@ export default function ReportCenter() {
   const [details, setDetails] = useState('');
   const [reports, setReports] = useState([]);
   const [message, setMessage] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  async function loadReports() {
+  const loadReports = useCallback(async () => {
     try {
       const response = await api.get('/reports/mine');
       setReports(response.data.reports || []);
+      setLoadError('');
     } catch (error) {
-      setMessage(error.response?.data?.message || 'Could not load your reports.');
+      setLoadError(error.response?.data?.message || 'Could not load your reports.');
     }
-  }
+  }, []);
 
-  useEffect(() => { loadReports(); }, []);
+  useEffect(() => { loadReports(); }, [loadReports]);
 
   async function submitReport(event) {
     event.preventDefault();
@@ -81,7 +83,7 @@ export default function ReportCenter() {
                 <input value={listingId} onChange={(event) => setListingId(event.target.value)} placeholder="Paste the listing ID" required style={fieldStyle} />
               </label>
             ) : (
-              <label style={{ display: 'block', marginTop: 14 }}>Student ID
+              <label style={{ display: 'block', marginTop: 14 }}>Student account ID
                 <input value={userId} onChange={(event) => setUserId(event.target.value)} placeholder="Paste the student's account ID" required style={fieldStyle} />
               </label>
             )}
@@ -101,7 +103,7 @@ export default function ReportCenter() {
 
         <section className="report-card" style={cardStyle} aria-labelledby="my-reports-title">
           <h2 id="my-reports-title" style={{ marginTop: 0 }}>My submitted reports</h2>
-          {reports.length === 0 ? <p>You haven't submitted any reports yet.</p> : reports.map((report) => (
+          {loadError ? <p role="alert">{loadError}</p> : reports.length === 0 ? <p>You haven't submitted any reports yet.</p> : reports.map((report) => (
             <article key={report._id} style={{ padding: '14px 0', borderTop: '1px solid #e4ebe1' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8 }}>
                 <strong>{report.targetType === 'listing' ? report.listing?.title || 'Listing report' : report.reportedUser?.name || 'Student report'}</strong>

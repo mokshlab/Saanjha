@@ -6,7 +6,7 @@ import {
   useParams,
 } from 'react-router-dom';
 import { useState } from 'react';
-import api, { isAuthenticated } from '../api';
+import api, { getStoredUser, isAuthenticated } from '../api';
 import Navbar from '../components/Navbar';
 
 function getLocalListing(id) {
@@ -136,7 +136,7 @@ export default function ListingDetails() {
               alt={item.title || 'Listed item'}
             />
           ) : (
-            <span>{item.emoji || 'ðŸ“¦'}</span>
+            <span>{item.emoji || '\u{1F4E6}'}</span>
           )}
         </div>
 
@@ -167,7 +167,7 @@ export default function ListingDetails() {
               </video>
             </section>
           )}
-          {isAuthenticated() && !isOwner && (
+          {isAuthenticated() && getStoredUser()?.role === 'student' && !isOwner && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 18 }}>
               <Link to={`/reports?listingId=${item._id}`} className="report-link">Report this listing</Link>
               {item.seller?._id && (
@@ -256,4 +256,3 @@ export default function ListingDetails() {
     </>
   );
 }
-

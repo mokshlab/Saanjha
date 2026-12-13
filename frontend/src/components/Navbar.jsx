@@ -128,7 +128,7 @@ export default function Navbar({
                   <>
                     <Link to="/my-reservations" onClick={closeMenu}>My reservations</Link>
                     <Link to="/my-listings" onClick={closeMenu}>My listings</Link>
-                    <Link to="/reports" onClick={closeMenu}>Report a concern</Link>
+                    {!isAdmin && <Link to="/reports" onClick={closeMenu}>Report a concern</Link>}
                     <Link to="/profile" onClick={closeMenu}>My profile</Link>
                     {isAdmin && (
                       <Link to="/admin-moderation" onClick={closeMenu}>

@@ -1,7 +1,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import './index.css';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import SustainabilitySection from './components/SustainabilitySection';
 import ListingForm from './components/ListingForm';
 import Navbar from './components/Navbar';
@@ -668,8 +668,3 @@ async function handleAdminDelete(item) {
 }
 
 export default HomePage;
-
-
-
-
-
