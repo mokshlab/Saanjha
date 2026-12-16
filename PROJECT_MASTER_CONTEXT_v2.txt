@@ -7,13 +7,13 @@ HOW TO USE THIS FILE
 
 - This file is the main context source for future project work.
 - Treat [LOCKED] decisions as fixed unless the user explicitly changes them.
-- Treat [CURRENT] as implemented and checked in the present codebase.
+- Treat [CURRENT] as implemented and verified in the current project version.
 - Treat [PLANNED] as intended work that must not be described as complete.
 - Treat [FLEXIBLE] as open to improvement.
 - Treat [RISK] as a concern that should be discussed honestly.
-- Use simple, student-like English. Avoid inflated marketing language.
-- Do not invent measurements, user research, experiment results, or deployment claims.
-- The academic synopsis should use future tense until a feature is genuinely implemented and verified.
+- Use clear, natural, formal English. Avoid inflated marketing language.
+- Do not invent measurements, user research, experiment results, or delivery claims.
+- The synopsis may describe intended work in future tense. The final report must describe the verified implementation and results in past or present tense.
 
 ----------------------------------------------------------------
 1. PROJECT IDENTITY [LOCKED]
@@ -22,13 +22,16 @@ HOW TO USE THIS FILE
 Name: Saanjha
 Meaning: shared/common in Hindi/Punjabi.
 
-Approved tagline:
+Public-facing tagline used in the README:
+"Give useful things a second life on campus."
+
+Long-form project statement used in earlier project context:
 "What if your campus never let anything go to waste - not a used cycle,
 not a spare textbook, not any accessory still worth using."
 
 Project type: campus-only peer-to-peer reuse platform.
 Academic setting: Exploratory Project, B.E. Computer Science.
-Primary academic deliverables: synopsis, mid-term presentation with working software, final report/demo, and Coursera component.
+Academic deliverables: synopsis, mid-term presentation with working software, final report and demonstration, and Coursera component.
 
 Saanjha helps students list useful items they no longer need and helps other students discover, reserve, and collect those items through safe in-person campus handovers.
 
@@ -80,11 +83,13 @@ Saanjha is resale-only. Students from any year may buy or sell.
 
 - Books
 - Cycles
-- Electronics and accessories
+- Electronics
+- Accessories
 - Furniture
-- Sportswear and sports equipment
-
-A controlled "Other" category may be added only if it is useful for the campus version.
+- Clothing
+- Sports
+- Stationery
+- Other
 
 ### Listing information
 
@@ -96,16 +101,16 @@ A listing can contain:
 - Category
 - Condition
 - At least two images
-- Optional video stored through Cloudinary through the backend media boundary
+- One optional video, stored through Cloudinary through the backend media boundary
 - Campus pickup point
 - Book branch and semester when the category is Books
 - Seller identity shown at the appropriate privacy level
 
-There is currently no product-policy maximum image count. The upload system may still use a protective technical ceiling to prevent abuse. Videos should be limited to 80 MB and 90 seconds and should display a short accepted-format note in the upload interface.
+Listings require at least two images; upload middleware applies technical file limits. An optional video accepts MP4, WebM, MOV, or M4V up to 80 MB and 90 seconds.
 
 ### Campus identity
 
-- Registration accepts only an email ending with `@chitkara.edu.in`.
+- Registration checks the configured campus email domain; the current default is `chitkara.edu.in`.
 - Student ID is optional.
 - Campus-specific values should be environment-configurable:
 
@@ -160,7 +165,7 @@ Student registers with an @chitkara.edu.in email
 - The buyer must complete or release the current transaction before reserving another item.
 - Sellers choose from preset durations: 3, 6, 12, 24, 36, 54, 72, or 96 hours.
 - Default duration: 54 hours.
-- The duration control may use a restrained watch-crown-like sliding interaction.
+- A five-minute duration is available only for manual expiry testing.
 - On expiry, the listing becomes available again and the previous buyer is notified.
 - Sellers may cancel according to their availability; the buyer must be notified and the event recorded.
 - The system sends the handover code to the buyer. The seller enters it in the system after the physical transaction.
@@ -184,7 +189,9 @@ Price, pickup-point, and book-detail edit behavior is currently flexible and sho
 5. CURRENT IMPLEMENTED STATUS [CURRENT]
 ----------------------------------------------------------------
 
-The current GitHub `main` build includes authentication, listings, moderation, reservations, notifications, handover, reports, and listing video upload/playback. Report submission and admin review are connected and passed an isolated browser test against a temporary in-memory backend. Real Cloudinary video upload/playback remains unverified.
+As of 16 December 2026, the complete manual evaluator workflow, real Brevo OTP delivery, Cloudinary video upload/playback, and the isolated reservation concurrency experiment have passed. Backend tests pass **30/30**; focused frontend search tests pass **5/5**; frontend lint and production build pass. The build has a non-blocking chunk-size warning of about 666 kB.
+
+The disposable demo uses an in-memory database and disables SMTP; its data is discarded when it stops. Its media uploads may still use configured local storage or Cloudinary, so use disposable files and confirm the destination.
 
 ### Backend currently implemented
 
@@ -227,6 +234,7 @@ The current GitHub `main` build includes authentication, listings, moderation, r
 - Participant-only pickup/contact responses and buyer/seller reservation activity views.
 - Temporary five-minute reservation duration for manual expiry testing.
 - Focused backend workflow tests and a reservation concurrency experiment runner.
+- Isolated demo startup with seeded temporary accounts and listings, plus guard tests.
 
 ### Frontend currently implemented
 
@@ -242,26 +250,15 @@ The current GitHub `main` build includes authentication, listings, moderation, r
 - Optional listing-video upload from the listing form or My Listings, with playback on listing details.
 - API proxy to backend port 3101.
 - Frontend development port 5174.
-- Demo fallback when the public listings API is unavailable.
+- Read-only preview listings when the public listings API is unavailable; preview cards cannot be reserved or reported.
+- Campus-aware search matches every query word in any order, expands curated bike/bicycle/cycle, book/textbook, and headset/headphones synonyms, and ranks title/category matches above description/pickup matches. Explicit user-selected sorting is preserved.
+- Five focused frontend tests cover token matching, curated synonyms, all-word matching, field relevance, and partial-word fallback.
 
-The reservation, activity, and handover screens are connected to the backend and the evaluator workflow has passed manual verification. Admin moderation approval and rejection are also verified. The report flow passed an isolated browser/API test; the owner should rehearse it with clean accounts. Video UI/API integration is present, but a real Cloudinary upload and playback have not been verified. Listing images can use local storage without Cloudinary; video upload requires Cloudinary.
+The reservation, activity, handover, moderation, reporting, and video workflows are connected to backend APIs and passed the manual evaluator workflow. Listing images can use local storage without Cloudinary; video upload requires Cloudinary.
 
-### Working page plan [PLANNED]
+### Implemented pages and views [CURRENT]
 
-The practical target is 9 core pages/views plus 1 optional view. A page may be a route or a section inside a dashboard if that keeps the evaluator demo simple.
-
-1. Browse Listings - first screen for approved items, search, categories, conditions, and prices.
-2. Listing Detail - full item information, media, seller trust information, availability, and reserve action.
-3. Student Login - campus email/password entry and OTP start.
-4. Student Registration - identity and optional student ID fields.
-5. OTP Verification - enter the emailed code.
-6. Create/Edit Listing - item fields, book details, pickup point, and at least two images.
-7. My Activity - listings, reservation state, expiry, cancellation, and completed handovers.
-8. Reservation and Handover - duration selection, buyer code, contact/pickup reveal, and completion.
-9. Admin Moderation - pending listings, approval/rejection, reports, and user controls.
-10. Wanted Board - optional; add only after the core nine are reliable.
-
-Browse Listings, authentication, listing submission, My Listings, contact messaging, admin moderation, report review, and listing-video controls have implementation surfaces. Reservation and handover workflows have been manually verified. Final owner-run rehearsal is still recommended before the evaluation.
+The current frontend includes browse/search, listing detail, registration/login/OTP, create/edit listing, My Listings, My Reservations, reservation confirmation, profile, contact, admin listing moderation, student report centre, and admin report review. Route guards distinguish student and administrator pages; backend authorization remains authoritative.
 
 ### Current default administrator
 
@@ -272,38 +269,27 @@ ADMIN_EMAIL=admin@chitkara.edu.in
 ADMIN_PASSWORD=<private local value>
 ```
 
-The real development value belongs only in the ignored local team context and `.local/.env`. It must be changed before deployment.
+Store real administrator credentials only in the ignored local team context and `.local/.env`; never include them in project documentation.
 
 ----------------------------------------------------------------
 6. REMAINING VERIFICATION AND DELIVERY WORK
 ----------------------------------------------------------------
 
-Core features are implemented. The remaining work is verification and delivery preparation:
+The core prototype and evaluator workflows are implemented and verified. Keep the final scope stable and focus on clean demonstration data and presentation materials.
 
-1. Rehearse student report submission and admin review with clean accounts.
-2. Verify real Cloudinary video upload/playback, accepted limits, and failed-upload cleanup.
-3. Run and record the reservation concurrency experiment.
-4. Confirm deployment configuration, persistent database, admin access, clean demo data, and evaluation evidence.
-
-Wanted Board, search experiments, visual redesign, and bundle optimization remain deferred.
-
-Do not describe these features as working in a synopsis or presentation until they are implemented and tested.
+The basic curated campus-aware search is implemented. A separate search-quality comparison is optional research, not a required prototype feature.
 
 ----------------------------------------------------------------
-6A. FINAL-PHASE M IMPLEMENTATION ORDER
+6A. FINAL-PHASE DELIVERY ORDER
 ----------------------------------------------------------------
 
-M owns backend contracts and data behavior. N contributed the report and video interfaces. The remaining work is owner verification and evidence.
+Core manual workflows and provider checks have passed. Keep the final scope stable and focus on:
 
-1. Rehearse the report workflow with clean student and admin accounts.
-2. Verify Cloudinary video upload/playback with real non-committed credentials; document the upload failure behavior.
-3. Run the concurrency experiment and record truthful raw results.
-4. Freeze the feature scope and prepare the final environment and demo evidence.
-
-Do not begin Wanted Board, search experiments, broad refactoring, accessibility polish, or bundle optimization until the current final-phase tasks are complete or explicitly removed from the final rubric.
+1. Prepare clean demo data and confirm the demonstration accounts.
+2. Rehearse the presentation using the isolated demo and explain its behavior accurately.
 
 ----------------------------------------------------------------
-7. TARGET ARCHITECTURE
+7. CURRENT ARCHITECTURE AND SOURCE LAYOUT
 ----------------------------------------------------------------
 
 ```text
@@ -321,42 +307,40 @@ React/Vite frontend
 
 ```text
 Saanjha/
-├── PROJECT_MASTER_CONTEXT_v2.txt  # this file
-├── README.md                      # setup and current status
+├── PROJECT_MASTER_CONTEXT_v2.txt  # product, implementation, and report context
+├── README.md                      # setup, evaluator guide, and verification summary
 ├── backend/
-│   ├── models/                    # User, Listing, Reservation, Report, etc.
-│   ├── routes/                    # auth, listings, reservations, reports, admin
-│   ├── middleware/                # auth, upload
-│   ├── services/                  # OTP and media
+│   ├── models/                    # users, listings, reservations, reports, etc.
+│   ├── routes/                    # auth, listings, reservations, reports, admin, contact
+│   ├── middleware/                # authorization, role checks, upload validation
+│   ├── services/                  # OTP, media, and validation rules
+│   ├── scripts/start-demo.js      # isolated in-memory evaluator demo
+│   ├── test/                      # backend workflow and configuration tests
 │   └── server.js
 └── frontend/
-    ├── src/App.jsx               # current listing shell
-    ├── src/main.jsx              # frontend bootstrap
-    ├── src/index.css              # current visual system
+    ├── public/demo-images/        # local sample assets for the isolated demo
+    ├── src/App.jsx                # route configuration and client-side guards
+    ├── src/search.js              # curated campus-aware search
+    ├── src/pages/                 # student and administrator views
+    ├── src/components/            # listing and media components
+    ├── test/                      # focused frontend tests
     ├── package.json
     └── vite.config.js
 ```
 
-### Target models
+### Implemented models
 
-- User
-- Listing
-- Reservation
-- PickupPoint or campus configuration
-- ItemJourney
-- Report
-- WantedRequest
+- User, Listing, Reservation, ItemJourney, Notification, Report, and ContactMessage.
 
-Reservation and ItemJourney must be designed separately. A listing status field alone is not sufficient to prevent double booking, represent expiry, or explain the item's history.
+Reservation and ItemJourney are separate from Listing state. Unique partial indexes and conditional updates help prevent double booking; transactions keep reservation changes, listing state, notifications, and item history consistent.
 
-### Target API groups
+### API groups
 
-- `/api/auth` - registration, login, OTP, profile.
-- `/api/listings` - browse, detail, create, edit, approval, and seller listings.
-- `/api/reservations` - reserve, cancel, expire, and handover confirmation.
-- `/api/admin` - moderation, reports, user activation, and oversight.
-- `/api/reports` - submit and review reports.
-- `/api/wanted` - wanted requests and matching notifications.
+- `/api/auth` - registration, login, OTP verification, and profile.
+- `/api/listings` - browse, detail, create, edit, media upload, moderation, and seller listings.
+- `/api/reservations` - reserve, cancel, expiry, notifications, activity, and handover.
+- `/api/reports` and `/api/admin` - student reports, report review, listing moderation, and user administration.
+- `/api/contact` - contact message submission.
 
 ----------------------------------------------------------------
 8. TECHNICAL DECISIONS [LOCKED OR CURRENT]
@@ -375,7 +359,7 @@ Reservation and ItemJourney must be designed separately. A listing status field 
 - Student login: password plus OTP.
 - No online payment dependency.
 
-MUI is a possible UI component layer for the full application. The current shell intentionally uses a small custom CSS system to avoid unnecessary dependencies before the complete screens are designed.
+The frontend uses a small custom CSS system and does not depend on MUI.
 
 New student registrations require an 8-character password containing at least one letter and one number. Student sign-in uses a four-digit OTP; development fallback codes are printed only when the environment is not production.
 
@@ -383,40 +367,25 @@ New student registrations require an 8-character password containing at least on
 9. EXPLORATORY EXPERIMENTS
 ----------------------------------------------------------------
 
-### E1: Reservation concurrency
+### E1: Reservation concurrency [COMPLETED]
 
-Question: when multiple students reserve one item at the same time, which implementation prevents double booking?
+The isolated reservation concurrency experiment passed: competing buyers produced one active reservation and a consistent final listing state. The implementation uses a conditional listing update, unique active-reservation indexes, and a transaction for related state changes. Describe the result as a bounded prototype check; do not generalize it into a claim about production-scale throughput.
 
-Compare only the approaches needed for a meaningful result:
+### E2: Campus-word search relevance comparison [OPTIONAL]
 
-- A: check then save, as a deliberately weak baseline.
-- B: one atomic `findOneAndUpdate` operation.
-- C: multi-document transaction only if item status and journey history require it.
+Question: does the implemented curated synonym matching improve search compared with plain substring search?
 
-Measure:
-
-- Double reservations.
-- Requests that incorrectly receive no reservation.
-- Response time.
-- Write conflicts or retries when relevant.
-
-Initial target levels may be 10, 25, and 50 concurrent requests. Use 100 only if the local environment can support it. Results are indicative, not proof of universal performance.
-
-### E2: Campus-word search
-
-Question: does simple campus synonym expansion and text cleanup improve search compared with plain MongoDB text search?
-
-Possible examples: cycle/bicycle/bike, textbook/book, headset/headphones.
+The basic curated synonym matching is implemented and tested in the frontend. The optional comparison experiment has not been run and is not required for the current evaluator prototype.
 
 Use team-created listings and held-out queries. Measure precision@5, recall@10, and query-level wins/losses. State clearly that a small synthetic dataset produces indications, not general proof.
 
 Do not write expected outcomes as measured results. Negative or surprising results are valid.
 
 ----------------------------------------------------------------
-10. ACADEMIC PLAN AND SYNOPSIS
+10. ACADEMIC REPORT AND SYNOPSIS GUIDANCE
 ----------------------------------------------------------------
 
-Academic format:
+Confirm the department's required template before finalizing page order or formatting. The previous synopsis formatting target was:
 
 - Title page
 - Contents
@@ -426,7 +395,33 @@ Academic format:
 - Tools and Technologies
 - Project Plan
 
-Formatting target:
+### Suggested final-report structure
+
+Adapt this outline to the department's required format:
+
+1. Title page, certificate/declaration, acknowledgements, and contents.
+2. Abstract and keywords.
+3. Introduction, campus context, problem statement, objectives, scope, and constraints.
+4. Related work and a concise comparison with the informal campus channels the project addresses.
+5. Requirements, user roles, use cases, and functional/non-functional requirements.
+6. System design: architecture, data model, API flow, reservation lifecycle, privacy boundaries, and relevant diagrams.
+7. Implementation: authentication, listings and moderation, search, reservations and handover, reports, media, and administrator functions.
+8. Testing and results: automated test suites, manual evaluator workflow, provider checks, search demonstration, and concurrency result.
+9. Limitations, operational considerations, conclusion, references, and appendices.
+
+### Project-specific report facts and evidence
+
+- Describe the need for campus reuse as a project observation. No user survey or statistically measured demand has been established.
+- Explain the core flow: campus email registration; password and OTP authentication; listing submission and approval; discovery and reservation; private handover details; seller confirmation; and item-history recording.
+- Explain the design rationale for a separate Reservation and ItemJourney, conditional reservation updates, active-reservation indexes, and transactions for related state changes.
+- Base the methodology chapter on the development and testing process the team actually followed. Do not assign a formal process label such as Scrum unless project records support it.
+- Describe the campus-aware search accurately: a small curated set of bike/bicycle/cycle, book/textbook, and headset/headphones terms; all query words must match; title/category matches rank above description/pickup matches; explicit sorting remains effective. It is a practical enhancement, not semantic or AI search.
+- Report the recorded verification plainly: backend suite **30/30**, frontend search tests **5/5**, frontend lint/build pass, manual evaluator workflow pass, Brevo OTP delivery pass, Cloudinary video workflow pass, and the isolated concurrency check's single-winner/consistent-state result.
+- State the build-size warning as a non-blocking observation if discussing the production build. Do not present it as a resolved optimization.
+- Describe the in-memory evaluator demo accurately: it discards database contents at shutdown, SMTP is disabled, and media destinations may still depend on local or Cloudinary configuration. Do not use demo behavior as evidence of persistent storage or email delivery.
+- Use only measured values and retained evidence for quantitative claims. Cite external sources for related-work claims and use actual team records for contribution attribution.
+
+Synopsis formatting target:
 
 - Times New Roman
 - Headings 16 pt bold
@@ -434,20 +429,20 @@ Formatting target:
 - Body 12 pt
 - 1.5 line spacing
 
-The synopsis must use simple future-oriented language while the product is under development. Numeric values are targets until experiments produce results.
+When writing a synopsis before implementation, use future tense for planned work and label numeric targets as targets. In the final report, describe implemented behavior and results in past or present tense, with claims tied to verified evidence.
 
-Suggested eight-week plan:
+Earlier eight-week proposal [PLANNING REFERENCE]:
 
 - Week 1: environment, architecture, ER/DFD, wireframes, test setup.
 - Week 2: campus authentication and listing foundation.
 - Week 3: admin approval, search, and listing detail.
 - Week 4: reservation and handover prototype; mid-term presentation.
 - Week 5: reservation concurrency experiment.
-- Week 6: campus-word search and optional Wanted Board.
-- Week 7: search experiment, polish, testing, feature freeze.
-- Week 8: deployment preparation, final report, and demo.
+- Week 6: campus-word search experiment.
+- Week 7: search experiment, verification, and feature freeze.
+- Week 8: final verification, report, and demo.
 
-The Wanted Board is the first feature to reduce if the reservation journey or experiments fall behind.
+This schedule describes the original plan, not proof that each phase occurred in that exact week. In the final report, replace it with an actual timeline supported by project records or label deviations clearly.
 
 ----------------------------------------------------------------
 11. RISKS AND CRITICAL NOTES
@@ -455,23 +450,19 @@ The Wanted Board is the first feature to reduce if the reservation journey or ex
 
 - A four-digit code is a convenience mechanism, not strong identity security. It must be tied to an active reservation and expiry.
 - OTP does not prove student identity unless the campus email domain and email delivery are enforced.
-- A seller-selected expiry can create confusion if options are too flexible; preset values and a clear default are better.
+- Reservation durations are selected from preset values, with a 54-hour default; the five-minute duration is available only for expiry testing.
 - One active reservation per buyer is simple for the demo but may need reconsideration for real campus use.
-- MongoDB supports atomic single-document updates and transactions, but transaction conflicts require measurement and possibly retries.
-- Atlas free tier performance is constrained; timing results should not be generalized.
+- MongoDB transaction conflicts can occur under concurrent writes; a local concurrency result does not guarantee behavior under production load.
 - Synthetic experiment data cannot prove actual student behavior.
-- Cloudinary limits, file validation, and backend upload security must be tested before media is called production-ready.
-- Report and video interfaces are connected. The report workflow has an isolated test; do not claim real Cloudinary video behavior until the provider is tested.
-- Automated tests should be added before the reservation experiment, not after the final presentation.
+- Real Cloudinary upload/playback and media-limit checks passed. These checks do not establish the security of every possible media configuration.
+- The complete manual rehearsal, report review, and Brevo/Cloudinary workflows passed on 16 December 2026.
+- The focused reservation suite checks the core invariants; neither automated tests nor the bounded concurrency experiment prove universal reliability.
 
 ----------------------------------------------------------------
 12. NEXT WORK ORDER
 ----------------------------------------------------------------
 
-1. Rehearse report submission and admin review with clean accounts.
-2. Verify real Cloudinary video upload, playback, limits, and failure cleanup.
-3. Run E1 and record concurrency results.
-4. Prepare deployment, demo data, and final evaluation evidence.
+1. Prepare clean demo data and final evaluation materials.
 
 ----------------------------------------------------------------
 13. RULES FOR FUTURE PROJECT SESSIONS
@@ -483,26 +474,26 @@ The Wanted Board is the first feature to reduce if the reservation journey or ex
 - Do not add food, vendors, carts, online payments, or delivery features.
 - Ask questions when a product rule is unclear instead of silently deciding.
 - Prefer the smallest working feature that supports the evaluator demo.
-- Prioritize runnable and executable behavior over perfect architecture. Use simple, practical solutions that can be completed on time; defer nonessential refactoring, abstraction, and polish until after the evaluator demo.
+- Prioritize runnable and executable behavior over perfect architecture. Use simple, practical solutions that can be completed on time; avoid work outside the evaluation scope.
 - Keep current behavior and planned behavior visibly separate in documentation.
 - Use strong validation and tests for reservation state changes.
 - Preserve student privacy before reservation.
 - Do not invent experiment results or user research.
-- Keep academic documents simple, human, and honest.
+- Keep academic documents clear, natural, formal, and honest.
 - Validate frontend build, frontend lint, backend syntax, and relevant behavior after edits.
 
 ----------------------------------------------------------------
 14. M CONTRIBUTION RECORD
 ----------------------------------------------------------------
 
-The current local implementation contains the following implementation work completed by M across backend/data and connected workflow integration:
+The implementation work attributed to M covers backend/data behavior and connected workflow integration:
 
 - Authentication: campus email validation, password policy, four-digit OTP generation and hashing, OTP expiry, terminal fallback, JWT sessions, duplicate handling, invalid-payload handling, OTP attempt limits, login/registration/OTP rate limiting, and production secret validation.
 - Listings and media: authenticated listing creation/editing, two-image and price validation, safe JSON parsing, Multer validation, local media fallback, optional Cloudinary storage, sensitive-edit approval rules, protected seller deletion, and admin listing state management.
 - Reservations: Reservation and ItemJourney models, active-reservation indexes, atomic first-come-first-served reservation, MongoDB transactions, cancellation, expiry release, notifications, hashed handover codes, seller handover confirmation, and sold-state updates.
 - Connected workflow: frontend reservation creation and cancellation, My Reservations status/notification refresh and lifecycle activity, seller handover controls with buyer contact display and activity in My Listings, reservation confirmation, and participant-only pickup/contact visibility.
-- Manual verification: public pickup privacy, reservation creation, buyer access, seller access, seller activity history, cancellation privacy, five-minute expiry, handover, unauthorized access, admin approval, and admin rejection passed on 14 November 2026. Seller activity now displays the selected duration and reserved-until time.
+- Manual verification: the complete evaluator workflow, including pickup privacy, reservation, cancellation, expiry, handover, unauthorized access, and listing moderation, passed on 16 December 2026. Seller activity displays the selected duration and reserved-until time.
 - Verification: HTTP route integration tests, transaction rollback tests, privacy/activity tests, backend syntax checks, frontend lint/build checks, and project status/documentation updates.
 
-M's reports and video backend work and N's report/video interfaces are integrated in the current GitHub `main` build. The report flow passed an isolated browser/API test. The reservation evaluator journey and privacy/activity screens are manually verified. Real Cloudinary video upload/playback and concurrency evidence remain outstanding.
+M handled reports and video backend work, while N contributed the report and video interfaces. The report flow, all manual evaluator workflows, real Brevo/Cloudinary checks, and the reservation concurrency experiment passed.
 ================================================================

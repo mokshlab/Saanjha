@@ -1,10 +1,6 @@
 # Saanjha Frontend
 
-**A Campus-Only Platform for Reusing Student Belongings**
-
-Saanjha is a college project designed to help students discover, list, and reserve reusable belongings such as textbooks, cycles, and accessories within their campus community.
-
-The frontend provides the user interface for browsing listings, managing items, making reservations, and navigating user-specific pages.
+Saanjha is a campus reuse platform that helps students list useful belongings and find items offered by other students. This React frontend connects to the project API for browsing, accounts, listings, reservations, reports, and administration.
 
 ## Features Implemented
 
@@ -24,7 +20,8 @@ The frontend provides the user interface for browsing listings, managing items, 
 - Logout functionality.
 
 ### Listings and Reservations
-- Browse approved listings from the backend with search, filtering, and sorting.
+- Browse approved listings from the backend with search, filtering, and sorting. Search matches all query words in any order, recognizes curated synonyms for bikes/cycles, books/textbooks, and headphones/headsets, and ranks title/category matches above description/pickup matches. Explicit price/newest sorting remains in effect.
+- Show clearly labeled, read-only sample listings when the public listings API is unavailable.
 - Authenticated listing submission with at least two images, condition, categories, and zero price support.
 - Backend-backed My Listings retrieval and seller edits.
 - Seller listing deletion with protection for reserved and sold items.
@@ -42,7 +39,7 @@ The frontend provides the user interface for browsing listings, managing items, 
 - Approval and rejection behavior has been manually verified.
 
 ### Route Protection
-- Frontend route checks protect profile, listings, reservations, report submission, admin reports, and reservation confirmation.
+- Client-side route guards guide access to profile, listings, reservations, report submission, admin reports, and reservation confirmation; the backend remains responsible for authorization.
 
 ## Technology Stack
 
@@ -74,8 +71,13 @@ frontend/
 │   │   └── ListingVideoManager.jsx
 │   ├── App.jsx
 │   ├── HomePage.jsx
+│   ├── search.js
 │   ├── index.css
 │   └── main.jsx
+├── public/
+│   └── demo-images/
+├── test/
+│   └── search.test.js
 ├── package.json
 └── vite.config.js
 ```
@@ -98,6 +100,12 @@ npm run dev
 
 Open the local URL printed by Vite in your terminal.
 
+Run the focused search behavior tests with `npm test`.
+
+For a disposable backend with sample approved listings and temporary demo accounts, start `npm run demo:start` from `backend/` instead of `npm run dev`. Start the frontend separately as above. The backend prints the one-run password and OTP codes; its data is held in memory and discarded on exit.
+
+The demo database is isolated, but media uploads may use configured local storage or Cloudinary. Confirm the destination and use disposable, non-private files.
+
 ### Environment Configuration
 
 The Vite development server and API proxy read configuration from the root `.local/.env` file.
@@ -110,37 +118,15 @@ Configure the following variables there before starting the development server:
 
 Use the values supplied by the project team. Do not commit secrets or private credentials.
 
-## Current Implementation Notes
+## Verification and Release Notes
 
-- Auth and seller listing flows use the backend API and JWT sessions.
-- OTP delivery uses SMTP when configured and prints a four-digit development fallback when delivery is unavailable.
-- Reservation, expiry, notification, privacy, and handover screens use the backend APIs and have passed the connected evaluator workflow.
-- Admin moderation is API-connected and the owner has verified approval and rejection behavior.
-- Report submission and admin review were browser-tested against a temporary in-memory backend. Owner-run final rehearsal is still recommended.
-- Video upload and playback UI is integrated with the backend route. A real Cloudinary upload/playback has not been verified.
-- Listing images can use local storage when Cloudinary is not configured; video uploads require Cloudinary.
-- Frontend route checks do not replace backend authorization.
-- API connectivity and persistent database behavior require owner verification before deployment.
+The complete manual evaluator workflow passed on **16 December 2026**, including authentication, listing moderation, reservations and handover, reports and admin review, Brevo OTP delivery, and Cloudinary video upload/playback. The connected disposable demo also verified the curated search examples and preserved explicit sorting.
 
-## Integration Contribution
+Frontend search tests pass **5/5**; lint and production build pass. The build currently reports a non-blocking JavaScript chunk-size warning of about 666 kB.
 
-M's final integration work connected the frontend to the backend for:
+If the listings API is unavailable, the homepage displays clearly marked sample previews. These are not live listings and cannot be reserved or reported. Client-side route guards improve navigation but do not replace API authorization.
 
-- Reservation creation and cancellation.
-- Reservation status, expiry refresh, and notification loading.
-- Seller active-reservation lookup and handover confirmation.
-- Authentication and listing API integration already present in the shared frontend.
-
-## Future Improvements
-
-- The complete reservation, cancellation, expiry, notification, and handover journey passed manual verification.
-- Participant-only pickup/contact visibility passed manual verification on 14 November 2026.
-- The temporary five-minute reservation option passed expiry and notification verification.
-- Verify real Cloudinary video upload/playback, accepted limits, and failed-upload behavior.
-- Run and record the reservation concurrency experiment with live test credentials.
-- Rehearse the final evaluator workflow with clean accounts and data.
-- Add robust loading, empty, and error states.
-- Add automated frontend tests and end-to-end testing with the integrated backend.
+The disposable demo uses an in-memory database that is discarded on exit. Media uploads may still use configured local storage or Cloudinary. Confirm the destination and use disposable, non-private files.
 
 ---
 
