@@ -6,6 +6,7 @@ import SustainabilitySection from './components/SustainabilitySection';
 import ListingForm from './components/ListingForm';
 import Navbar from './components/Navbar';
 import api, { getStoredUser } from './api';
+import { getListingSearchScore } from './search';
 
 const demoListings = [
   {
@@ -128,7 +129,7 @@ const isAdmin = getStoredUser()?.role === 'admin';
       .catch(() => {
         if (!active) return;
 
-        setListings(demoListings);
+        setListings(demoListings.map((listing) => ({ ...listing, isDemo: true })));
         setUsingDemo(true);
         setStatus('');
       });
@@ -175,23 +176,18 @@ const isAdmin = getStoredUser()?.role === 'admin';
 
   const filteredListings = useMemo(() => {
     const query = search.trim().toLowerCase();
+    const searchScores = new Map();
 
     const filtered = listings.filter((item) => {
       const listingStatus = (item.status || 'Approved').toLowerCase();
 
-if (!isAdmin && listingStatus !== 'approved') {
-  return false;
-}
-      const searchableText = [
-        item.title || '',
-        item.description || '',
-        item.category || '',
-        item.pickupPoint || '',
-      ]
-        .join(' ')
-        .toLowerCase();
+      if (!isAdmin && listingStatus !== 'approved') {
+        return false;
+      }
 
-      const matchesSearch = searchableText.includes(query);
+      const searchScore = getListingSearchScore(item, query);
+      searchScores.set(item, searchScore);
+      const matchesSearch = searchScore !== null;
 
       const matchesCategory =
         category === 'All Items' ||
@@ -221,7 +217,9 @@ if (!isAdmin && listingStatus !== 'approved') {
       );
     });
 
-    if (sortBy === 'price-low') {
+    if (sortBy === 'default' && query) {
+      filtered.sort((a, b) => searchScores.get(b) - searchScores.get(a));
+    } else if (sortBy === 'price-low') {
       filtered.sort((a, b) => {
         const priceA =
           a.price === null ||
@@ -404,6 +402,7 @@ async function handleAdminDelete(item) {
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search cycles, textbooks, headphones..."
             aria-label="Search listings"
+            aria-describedby="listing-search-hint"
           />
 
           {search && (
@@ -416,6 +415,9 @@ async function handleAdminDelete(item) {
             </button>
           )}
         </label>
+        <p id="listing-search-hint" className="search-hint">
+          Try bike/bicycle, book/textbook, or headset/headphones.
+        </p>
 
         <div className="category-row" aria-label="Filter by category">
           {categories.map((item) => (
@@ -482,9 +484,9 @@ async function handleAdminDelete(item) {
         </div>
 
         {usingDemo && (
-          <p className="demo-notice">
-            Preview mode: sample listings are shown alongside items you add
-            in this browser. Connect the API for shared live listings.
+          <p className="demo-notice" role="status">
+            Preview only: these sample listings are not live. Connect the
+            backend to publish items or make reservations.
           </p>
         )}
 

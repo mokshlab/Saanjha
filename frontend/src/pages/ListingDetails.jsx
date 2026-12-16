@@ -39,6 +39,7 @@ export default function ListingDetails() {
       : null;
 
   const item = passedItem || getLocalListing(id);
+  const isDemoListing = item?.isDemo === true;
 
   // Current logged-in user's email.
   const currentUserEmail =
@@ -167,7 +168,7 @@ export default function ListingDetails() {
               </video>
             </section>
           )}
-          {isAuthenticated() && getStoredUser()?.role === 'student' && !isOwner && (
+          {!isDemoListing && isAuthenticated() && getStoredUser()?.role === 'student' && !isOwner && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 14, marginTop: 18 }}>
               <Link to={`/reports?listingId=${item._id}`} className="report-link">Report this listing</Link>
               {item.seller?._id && (
@@ -191,7 +192,11 @@ export default function ListingDetails() {
             </p>
           </div>
 
-          {isOwner ? (
+          {isDemoListing ? (
+            <p className="owner-notice" role="status">
+              Preview only — connect the backend to reserve live listings.
+            </p>
+          ) : isOwner ? (
             <p className="owner-notice" role="status">
               Your listing — you can't reserve your own item.
             </p>

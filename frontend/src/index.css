@@ -1211,6 +1211,13 @@ body {
   color: var(--saanjha-muted);
 }
 
+.search-hint {
+  max-width: 650px;
+  margin: -12px 0 16px;
+  color: var(--saanjha-muted);
+  font-size: 12px;
+}
+
 .search-box > span {
   font-size: 25px;
 }
