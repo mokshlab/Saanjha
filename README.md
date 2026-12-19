@@ -138,5 +138,4 @@ Do not use these temporary accounts as real campus accounts. Restarting the demo
 ## Documentation
 
 - [TASK_BOARD.md](TASK_BOARD.md) - public-safe project status and evaluator scope.
-- [PROJECT_MASTER_CONTEXT_v2.txt](PROJECT_MASTER_CONTEXT_v2.txt) - product, implementation, academic report, and risk context.
 - [frontend/README.md](frontend/README.md) - frontend setup and implementation notes.
