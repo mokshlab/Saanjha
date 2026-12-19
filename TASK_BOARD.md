@@ -6,17 +6,17 @@ Public-safe project tracking for the evaluator demo. Do not add credentials, pri
 
 The evaluator prototype is complete. Core student, administrator, media, reservation, reporting, and search workflows have been verified.
 
-## Working Areas
+## Completed Contribution Areas
 
-| ID | Area | Owner | Contribution |
+| ID | Area | Contributor | Completed contribution |
 |---|---|---|---|
-| UI-01 | Frontend and UX | N | Integrated frontend; support maintenance and final demonstration |
-| API-01 | Backend and data | M | Integrated API and data flows; support the final demonstration |
-| EXP-01 | Experiments and integration | H | Verification complete; prepare final demonstration |
+| UI-01 | Frontend and UX | N | Integrated report and listing-video interfaces |
+| API-01 | Backend and data | M | Authentication, listings, reservations, moderation, reports, media APIs, and workflow integration |
+| EXP-01 | Experiments and integration | M | Reservation concurrency experiment and evaluator demo verification |
 
 ## M Contribution Record
 
-This record summarizes the backend and data work completed by **M**.
+This record summarizes the backend, frontend foundation, and workflow integration work completed by **M**, based on the project history and current implementation.
 
 ### Authentication and account safety
 
@@ -38,12 +38,21 @@ This record summarizes the backend and data work completed by **M**.
 - Integrated optional Cloudinary image storage with local fallback.
 - Implemented sensitive listing-edit approval rules.
 - Implemented protected seller deletion and admin listing management.
+- Added administrator user listing and active-status controls.
 - Added safe admin approval/rejection state transitions.
+- Added validated Cloudinary video uploads, video metadata storage, and cleanup handling.
+- Added the contact-message model, API route, and connected contact page.
+
+### Reporting backend
+
+- Added the report model and student routes for listing/user reports and report history.
+- Added administrator report filtering and resolve/reject actions.
 
 ### Reservation and handover system
 
 - Implemented Reservation and ItemJourney data models and active-reservation indexes.
 - Implemented atomic reservation creation and one-active-reservation enforcement.
+- Prevented students from reserving their own listings.
 - Added MongoDB transaction protection for reservation creation, cancellation, expiry, and handover.
 - Implemented expiry release, cancellation release, notifications, and item history events.
 - Implemented hashed four-digit handover codes and seller-only handover confirmation.
@@ -53,13 +62,23 @@ This record summarizes the backend and data work completed by **M**.
 - Added a temporary five-minute reservation option for manual expiry testing.
 - Seller handover cards now display the active buyer's contact email.
 
+### Frontend foundation and workflow integration
+
+- Built the initial responsive React/Vite application and core browse, authentication, listing, profile, reservation, and admin moderation screens.
+- Added the homepage sustainability section and About navigation.
+- Connected student authentication, listing submission/editing, seller listings, contact messages, reservations, cancellation, notifications, expiry, and handover to backend APIs.
+- Implemented participant-only pickup and contact visibility in the connected listing and reservation flows.
+- Added campus-aware search with curated synonyms, all-word matching, relevance ranking, a visible search hint, and preservation of explicit sorting.
+- Added the isolated in-memory evaluator demo, seeded demonstration accounts and listings, local sample images, and read-only preview behavior when the listings API is unavailable.
+
 ### Verification and evaluator support
 
 - Added HTTP integration tests for reservation, cancellation, expiry, notification, duplicate protection, handover, and OTP limits.
+- Added report workflow, production-configuration, and isolated-demo guard tests.
 - Added transaction rollback testing.
 - Added privacy and reservation-activity integration tests.
 - Repeatedly validated backend tests, backend syntax, frontend lint, frontend production builds, and diff checks.
-- Updated the project README, task board, and project context with current status and verification evidence.
+- Updated the README and task board with evaluator guidance and verification results.
 
 ### Current contribution evidence
 
