@@ -272,21 +272,12 @@ ADMIN_PASSWORD=<private local value>
 Store real administrator credentials only in the ignored local team context and `.local/.env`; never include them in project documentation.
 
 ----------------------------------------------------------------
-6. REMAINING VERIFICATION AND DELIVERY WORK
+6. COMPLETED PROJECT STATUS
 ----------------------------------------------------------------
 
-The core prototype and evaluator workflows are implemented and verified. Keep the final scope stable and focus on clean demonstration data and presentation materials.
+The prototype implementation and agreed evaluator scope are complete. Manual authentication, listing, moderation, reservation, cancellation, expiry, handover, reporting, Brevo OTP delivery, Cloudinary video workflow, and reservation concurrency checks passed. The backend suite passes **30/30** tests; frontend search tests pass **5/5**; frontend lint and production build pass.
 
-The basic curated campus-aware search is implemented. A separate search-quality comparison is optional research, not a required prototype feature.
-
-----------------------------------------------------------------
-6A. FINAL-PHASE DELIVERY ORDER
-----------------------------------------------------------------
-
-Core manual workflows and provider checks have passed. Keep the final scope stable and focus on:
-
-1. Prepare clean demo data and confirm the demonstration accounts.
-2. Rehearse the presentation using the isolated demo and explain its behavior accurately.
+The basic campus-aware search is implemented and tested. Its scope is curated synonym matching and relevance ranking, not a quantitative search-quality study or AI search.
 
 ----------------------------------------------------------------
 7. CURRENT ARCHITECTURE AND SOURCE LAYOUT
@@ -371,15 +362,9 @@ New student registrations require an 8-character password containing at least on
 
 The isolated reservation concurrency experiment passed: competing buyers produced one active reservation and a consistent final listing state. The implementation uses a conditional listing update, unique active-reservation indexes, and a transaction for related state changes. Describe the result as a bounded prototype check; do not generalize it into a claim about production-scale throughput.
 
-### E2: Campus-word search relevance comparison [OPTIONAL]
+### Search implementation notes
 
-Question: does the implemented curated synonym matching improve search compared with plain substring search?
-
-The basic curated synonym matching is implemented and tested in the frontend. The optional comparison experiment has not been run and is not required for the current evaluator prototype.
-
-Use team-created listings and held-out queries. Measure precision@5, recall@10, and query-level wins/losses. State clearly that a small synthetic dataset produces indications, not general proof.
-
-Do not write expected outcomes as measured results. Negative or surprising results are valid.
+The frontend test suite covers curated synonyms, all-word matching, field relevance, and partial-word fallback. Describe these as functional checks; do not present them as a measured comparison of search quality.
 
 ----------------------------------------------------------------
 10. ACADEMIC REPORT AND SYNOPSIS GUIDANCE
@@ -459,10 +444,10 @@ This schedule describes the original plan, not proof that each phase occurred in
 - The focused reservation suite checks the core invariants; neither automated tests nor the bounded concurrency experiment prove universal reliability.
 
 ----------------------------------------------------------------
-12. NEXT WORK ORDER
+12. FINAL REPORT PREPARATION
 ----------------------------------------------------------------
 
-1. Prepare clean demo data and final evaluation materials.
+Use the report outline and project-specific evidence notes in Section 10. Keep implementation claims tied to the codebase and test results, and describe the manually verified workflows as recorded above.
 
 ----------------------------------------------------------------
 13. RULES FOR FUTURE PROJECT SESSIONS

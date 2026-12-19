@@ -69,39 +69,24 @@ The complete manual evaluator workflow passed on **16 December 2026**. Checks co
 - Connected-demo search check: six seeded listings loaded; `bike` found the bicycle, `headset wireless` found the headphones, and explicit price sorting remained effective.
 - The production build reports a non-blocking JavaScript chunk-size warning of about 666 kB.
 
-### Remaining before final delivery
+### Evaluator walkthrough
 
-- Prepare evaluation materials and keep the demonstration data clean.
-
-## Final-Evaluation Priorities
-
-The core evaluator flow is implemented. Focus the remaining time on verification and evidence, not adding optional features:
-
-1. Confirm the demo accounts and sample data are ready.
-2. Rehearse the presentation sequence.
-
-Search-quality experiments are deferred unless the evaluator explicitly requires them.
-
-### Simple final test workflow
+The following demonstration follows the main student and administrator journey. Each workflow has been manually verified.
 
 1. Start the isolated backend demo with `cd backend` and `npm run demo:start`.
 2. In a second terminal, start the frontend with `cd frontend` and `npm run dev`.
-3. Search for `bike`, `headset wireless`, and `book`; confirm synonyms, all-word matching, and selected sorting behave as expected. **PASS**
-4. Register with an allowed campus email, use an 8+ character password with a letter and number, and read the four-digit OTP from the backend terminal. The demo prints temporary account credentials if you prefer to use its seeded users. **PASS**
-5. Submit a listing with two disposable images and price `0`; confirm it appears in **My Listings**. **PASS**
-6. Edit a sensitive field and confirm the listing becomes pending again; approve it as admin and confirm it returns to public browsing. **PASS**
-7. Use a second student account to reserve the listing. Confirm reservation duration, lifecycle activity, and participant-only pickup/contact visibility. **PASS**
-8. Cancel one reservation and confirm the listing is released and the participant receives the expected update. **PASS**
-9. Select the temporary **5 minutes** option for a separate item, wait for expiry, and confirm the listing becomes available again with a notification. **PASS**
-10. Reserve again, complete the handover using the code, and confirm the listing becomes sold. **PASS**
-11. Submit a report as a student, then review and resolve/reject it as an admin. **PASS**
-12. Upload a short disposable video through Cloudinary and verify playback, limits, and failure handling. **PASS**
-13. Run backend checks with `cd backend` and `npm test`. **30/30 PASS**
-14. Run frontend checks with `cd frontend`, `npm test`, `npm run lint`, and `npm run build`. **5/5 tests; lint/build PASS**
-
-15. With the configured Brevo account outside the SMTP-disabled demo, receive and verify an OTP email. **PASS**
-
-The evaluator workflow and verification results above are **PASS**.
+3. Search for `bike`, `headset wireless`, and `book`; confirm synonym matching and sorting.
+4. Register with a campus email and verify the four-digit OTP, or use one of the temporary demo accounts.
+5. Submit a listing with two images and price `0`; confirm it appears in **My Listings**.
+6. Edit a sensitive field, approve the listing as admin, and confirm it returns to public browsing.
+7. Reserve the listing from a second student account; check the duration and participant-only pickup/contact details.
+8. Cancel a reservation and confirm the listing is released.
+9. Use the temporary five-minute duration on a separate item; confirm expiry, listing release, and notification.
+10. Reserve again and complete the handover with the code; confirm the listing becomes sold.
+11. Submit a student report, then review it as an admin.
+12. Upload a disposable video through Cloudinary and check playback.
+13. Run backend tests with `cd backend` and `npm test`; run frontend checks with `cd frontend`, `npm test`, `npm run lint`, and `npm run build`.
+14. Outside the SMTP-disabled demo, verify OTP delivery through the configured Brevo account.
 
 ## Scope
 
